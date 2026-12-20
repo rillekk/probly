@@ -59,3 +59,7 @@ user calls dropout(model)
 - Pickle default-state behavior is subtle: `object.__getstate__()` may return `None` even when an instance has a populated `__dict__`. Do not use `super().__getstate__()` as a drop-in replacement for pickle's default state extraction when implementing cooperative `__getstate__` wrappers.
 ## Design Principles:
 - `docs/design/principles.md` holds probly's design principles.
+## Segmentation benchmark (probly_segbench):
+- The uncertainty-aware panoptic segmentation benchmark lives in `src/probly_segbench/`, with tests in `tests/probly_segbench/` and docs in `docs/segbench/`.
+- Before working on it, read `src/probly_segbench/AGENTS.md` (agent instructions) and `docs/segbench/ROADMAP.md` (current status, open work packages, owners, and team rules).
+- Integration branch for this work is `development`; create one branch per work package from it.
