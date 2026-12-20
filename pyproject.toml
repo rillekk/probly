@@ -41,12 +41,15 @@ classifiers = [
 
 [tool.setuptools.packages.find]
 where = ["./src"]
-include = ["probly", "probly.*", "pytraverse*"]
+include = ["probly", "probly.*", "pytraverse*", "probly_segbench", "probly_segbench.*"]
 
 # The version is derived from the latest git tag instead of being written by
 # hand, so cutting a release only means tagging it. See issue #573.
 [tool.setuptools_scm]
 version_file = "src/probly/_version.py"
+
+[tool.setuptools.package-data]
+probly_segbench = ["configs/*.yaml"]
 
 [tool.setuptools.dynamic]
 readme = { file = [
@@ -147,12 +150,17 @@ benchmark = [
     "gpytorch>=1.11",
     "datasets>=3.0.0",
 ]
+segbench = [
+    { include-group = "transformers" },
+    "pyyaml>=6.0",
+]
 dev = [
     { include-group = "test" },
     { include-group = "lint" },
     { include-group = "docs" },
     { include-group = "all_ml" },
     { include-group = "benchmark" },
+    { include-group = "segbench" },
 ]
 
 [tool.uv.dependency-groups]
@@ -256,6 +264,8 @@ convention = "google"
 ]
 "docs/**/*.py" = ["INP001", "PTH", "I002"]
 "src/probly_benchmark/*.py" = ["T201"]
+"src/probly_segbench/cli.py" = ["T201"]
+"tests/probly_segbench/*.py" = ["SLF001", "ARG001", "ARG002"]
 "experiments/**/*.py" = ["INP001", "T201", "D103"]
 
 [tool.ruff.lint.mccabe]
@@ -263,7 +273,7 @@ max-complexity = 15
 
 # Use isort-compatible settings
 [tool.ruff.lint.isort]
-known-first-party = ["probly", "probly_benchmark", "pytraverse"]
+known-first-party = ["probly", "probly_benchmark", "probly_segbench", "pytraverse"]
 known-third-party = ["wandb"]
 force-sort-within-sections = true
 combine-as-imports = true

@@ -1,0 +1,30 @@
+# Smoke test with real checkpoints and real Cityscapes data: 3 images, reduced resolution, 3 MC samples.
+benchmark:
+  name: cityscapes_smoke
+  seed: 0
+  device: auto
+  output_dir: results
+
+dataset:
+  name: cityscapes
+  params:
+    root: /path/to/cityscapes
+  evaluation_split: evaluation
+  max_images: 3
+
+models:
+  - name: mask2former
+    params: {input_short_side: 512, max_long_side: 1024}
+  - name: oneformer
+    params: {input_short_side: 512, max_long_side: 1024}
+
+methods:
+  - name: native
+  - name: mc_dropout
+    params: {num_samples: 3}
+
+evaluation:
+  warmup_runs: 0
+
+report:
+  num_visualizations: 2

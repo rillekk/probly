@@ -1,0 +1,53 @@
+# Reference experiment: 2 models x (native + MC Dropout) on Cityscapes (local val-split protocol).
+# Requires the Cityscapes data (https://www.cityscapes-dataset.com/, account needed):
+#   <root>/leftImg8bit/val/... and <root>/gtFine/val/...
+# Set dataset.params.root, then:
+#   python -m probly_segbench validate-config --config <this file>
+#   python -m probly_segbench run --config <this file>
+# A GPU is strongly recommended (OneFormer Swin-L at 1024x2048).
+benchmark:
+  name: cityscapes_reference
+  seed: 42
+  device: auto
+  output_dir: results
+
+dataset:
+  name: cityscapes
+  params:
+    root: /path/to/cityscapes
+    annotation_format: instance_ids
+    splits:
+      calibration: {split: val, cities: [frankfurt]}
+      evaluation: {split: val, cities: [lindau, munster]}
+  evaluation_split: evaluation
+  calibration_split: calibration
+  max_images: null
+
+models:
+  - name: mask2former
+    params:
+      checkpoint: facebook/mask2former-swin-small-cityscapes-panoptic
+      input_short_side: 1024
+  - name: oneformer
+    params:
+      checkpoint: shi-labs/oneformer_cityscapes_swin_large
+      input_short_side: 1024
+
+methods:
+  - name: native
+  - name: mc_dropout
+    label: mc_dropout
+    params:
+      num_samples: 20
+      strategy: auto          # Mask2Former: insert (no trained dropout), OneFormer: existing (trained p=0.1)
+      primary_score: total_entropy
+
+evaluation:
+  calibration_bins: 15
+  selective_bins: 50
+  warmup_runs: 3
+
+report:
+  html: true
+  csv: true
+  num_visualizations: 4

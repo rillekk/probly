@@ -1,0 +1,38 @@
+# Quick end-to-end demo on synthetic data with the tiny closed-form toy model (CPU, a few seconds).
+# Results demonstrate the pipeline only; they have no real-world meaning.
+benchmark:
+  name: demo
+  seed: 0
+  device: cpu
+  output_dir: results
+
+dataset:
+  name: synthetic
+  params:
+    splits: {calibration: 8, evaluation: 24}
+    height: 96
+    width: 128
+  evaluation_split: evaluation
+  calibration_split: calibration
+  max_images: null
+
+models:
+  - name: toy
+
+methods:
+  - name: native
+  - name: mc_dropout
+    params:
+      num_samples: 5
+      dropout_rate: 0.05
+      strategy: insert
+
+evaluation:
+  calibration_bins: 10
+  selective_bins: 20
+  warmup_runs: 1
+
+report:
+  html: true
+  csv: true
+  num_visualizations: 2

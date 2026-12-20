@@ -2557,6 +2557,7 @@ dev = [
     { name = "pytest-cov", marker = "python_full_version < '3.15'" },
     { name = "pytest-xdist", marker = "python_full_version < '3.15'" },
     { name = "pytorch-optimizer", marker = "python_full_version < '3.15'" },
+    { name = "pyyaml", marker = "python_full_version < '3.15'" },
     { name = "river", marker = "python_full_version < '3.15'" },
     { name = "ruff", marker = "python_full_version < '3.15'" },
     { name = "scikit-learn", marker = "python_full_version < '3.15'" },
@@ -2604,6 +2605,15 @@ lint = [
 ]
 river = [
     { name = "river" },
+]
+segbench = [
+    { name = "accelerate" },
+    { name = "peft" },
+    { name = "pyyaml" },
+    { name = "sentence-transformers" },
+    { name = "torch" },
+    { name = "torchvision" },
+    { name = "transformers" },
 ]
 sklearn = [
     { name = "scikit-learn" },
@@ -2707,6 +2717,7 @@ dev = [
     { name = "pytest-cov", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=6.0.0" },
     { name = "pytest-xdist", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=3.6.1" },
     { name = "pytorch-optimizer", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=3.0" },
+    { name = "pyyaml", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=6.0" },
     { name = "river", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=0.21" },
     { name = "ruff", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=0.17.5" },
     { name = "scikit-learn", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=1.6.0" },
@@ -2755,6 +2766,15 @@ lint = [
     { name = "ty", specifier = ">=0.0.101" },
 ]
 river = [{ name = "river", specifier = ">=0.21" }]
+segbench = [
+    { name = "accelerate", specifier = ">=0.24.1" },
+    { name = "peft", specifier = ">=0.14.0" },
+    { name = "pyyaml", specifier = ">=6.0" },
+    { name = "sentence-transformers", specifier = ">=2.3.0" },
+    { name = "torch", specifier = ">=2.6.0" },
+    { name = "torchvision", specifier = ">=0.21.0" },
+    { name = "transformers", specifier = ">=4.33.2" },
+]
 sklearn = [{ name = "scikit-learn", specifier = ">=1.6.0" }]
 test = [
     { name = "packaging" },
