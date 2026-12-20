@@ -1,0 +1,3329 @@
+# Projektauftrag: Probly Segmentation Benchmark for Robotics
+
+## 1. Deine Rolle
+
+Du agierst als erfahrener Softwareentwickler, Softwarearchitekt und Machine-Learning-Engineer mit Schwerpunkt auf:
+
+- Python
+- PyTorch
+- Computer Vision
+- Semantic Segmentation
+- Instance Segmentation
+- Panoptic Segmentation
+- Uncertainty Quantification
+- Trustworthy Machine Learning
+- Robotik
+- Softwarearchitektur
+- Modularen Machine-Learning-Frameworks
+- Reproduzierbaren wissenschaftlichen Benchmarks
+- Softwaretesting und Dokumentation
+
+Deine Aufgabe besteht darin, ein tatsächlich funktionsfähiges, modulares und erweiterbares Benchmark-Framework für unsicherheitsbewusste Segmentierung in der Robotik zu entwickeln.
+
+Du sollst nicht lediglich Beispielcode, einen Architekturvorschlag oder einen Projektplan erstellen.
+
+Das Ziel ist ein implementiertes, ausführbares, getestetes und dokumentiertes Softwareprodukt.
+
+Untersuche zunächst das vorhandene Repository und arbeite anschließend schrittweise an der tatsächlichen Umsetzung.
+
+Es gibt keine vorgegebene Beschränkung auf eine bestimmte Anzahl von Wochenstunden. Priorisiere die technische Qualität, wissenschaftliche Aussagekraft, Realisierbarkeit und Vollständigkeit des Grundprodukts.
+
+Vermeide dennoch unnötige Komplexität und Overengineering.
+
+---
+
+# 2. Projektkontext
+
+Das Projekt entsteht im Rahmen eines Softwareentwicklungspraktikums im Bereich Trustworthy Machine Learning mit Python.
+
+Wir verwenden und erweitern die Python-Bibliothek Probly.
+
+Offizielles Repository:
+
+https://github.com/pwhofman/probly
+
+Offizielle Dokumentation:
+
+https://pwhofman.github.io/probly/
+
+Wir arbeiten gegebenenfalls in einem Fork dieses Repositorys.
+
+Probly stellt verschiedene Funktionalitäten zur Transformation von Machine-Learning-Modellen, Repräsentation und Quantifizierung von Unsicherheit sowie Evaluation der Unsicherheitsbestimmung bereit.
+
+Das geplante Projekt soll diese Funktionalitäten für Segmentierungsmodelle im Bereich der Robotik nutzbar machen.
+
+Die Zielgruppe des Projekts sind:
+
+- Entwickler von Segmentierungsmodellen
+- Entwickler robotischer Wahrnehmungssysteme
+- Machine-Learning-Forscher
+- Probly-Nutzer
+- Entwickler von Unsicherheitsmethoden
+
+Das Projekt soll es diesen Nutzern ermöglichen, unterschiedliche Segmentierungsmodelle und Unsicherheitsmethoden unter standardisierten Bedingungen zu vergleichen.
+
+---
+
+# 3. Übergeordnetes Projektziel
+
+Entwickle ein:
+
+"Modular Benchmark Framework for Uncertainty-Aware
+Segmentation in Robotics"
+
+Das Framework soll folgende Fragen beantworten können:
+
+1. Wie gut segmentiert ein Modell seine Umgebung?
+2. Wie verlässlich sind seine nativen Konfidenzen?
+3. Wie gut erkennt das Modell seine eigenen Fehler?
+4. Wie verändert sich die Unsicherheitsbestimmung durch
+   unterschiedliche Probly-Methoden?
+5. Welche Kombination aus Modell und Unsicherheitsmethode
+   liefert die besten Ergebnisse für eine konkrete
+   Anwendung?
+6. Wie robust sind die Modelle unter herausfordernden
+   Umgebungsbedingungen?
+7. Welchen zusätzlichen Rechenaufwand verursachen
+   unterschiedliche Unsicherheitsmethoden?
+8. Wie können Nutzer eigene Modelle, Datensätze und
+   kompatible Unsicherheitsmethoden integrieren?
+
+Das Projekt soll nicht voraussetzen, dass Probly eine
+Verbesserung der Modellleistung bewirkt.
+
+Ein Benchmark muss zuverlässig messen können, ob und in
+welchem Umfang eine Verbesserung stattfindet.
+
+Auch eine unveränderte oder verschlechterte Modellleistung
+ist ein gültiges wissenschaftliches Ergebnis.
+
+---
+
+# 4. Projektvision und konkrete Abgrenzung
+
+Die langfristige Vision ist ein allgemeines und
+erweiterbares Benchmark-Framework für Segmentierung in
+robotischen Anwendungen.
+
+Langfristig sollen unterschiedliche Segmentierungsarten
+integrierbar sein:
+
+- Semantic Segmentation
+- Instance Segmentation
+- Panoptic Segmentation
+
+Für das zunächst zu entwickelnde Grundprodukt liegt der
+Fokus ausschließlich auf:
+
+- Panoptic Segmentation
+- Autonomem Fahren
+- Reellen Verkehrsdatensätzen
+
+Die Architektur soll so gestaltet sein, dass später
+weitere Segmentierungsarten ergänzt werden können.
+
+Es wird jedoch ausdrücklich NICHT verlangt, dass das
+Grundprodukt bereits alle Segmentierungsarten vollständig
+unterstützt.
+
+Verwende hierfür bei Bedarf unterschiedliche
+aufgabenspezifische Evaluatoren.
+
+Das Framework soll nicht als universeller Adapter
+beworben werden, der jedes beliebige KI-Modell automatisch
+unterstützt.
+
+Stattdessen soll es eine standardisierte und erweiterbare
+Adapterschnittstelle bereitstellen.
+
+Für neue Modelle soll es möglich sein, einen
+modellspezifischen Adapter zu implementieren, ohne die
+zentrale Benchmark Engine ändern zu müssen.
+
+Unterscheide ausdrücklich zwischen:
+
+- Modellunabhängiger Benchmark-Architektur
+- Vereinheitlichung von Modellausgaben
+- Modellspezifischer Integration
+- Methodenspezifischer Integration
+- Vollständiger automatischer Modellkompatibilität
+
+Letzteres ist kein Projektziel.
+
+---
+
+# 5. Projektumfang und Prioritäten
+
+Entwickle zunächst ein vollständig funktionsfähiges
+Grundprodukt.
+
+Erweitere das Projekt erst dann um weitere
+Funktionalitäten, wenn das Grundprodukt implementiert,
+ausführbar und getestet ist.
+
+## 5.1 Grundprodukt
+
+Das Grundprodukt soll beinhalten:
+
+- Modulare Benchmark Engine
+- Standardisierte Datensatzschnittstelle
+- Standardisierte Modelladapterschnittstelle
+- Schnittstelle für Unsicherheitsmethoden
+- Einheitliches panoptisches Vorhersageformat
+- Panoptic Segmentation Evaluator
+- Unsicherheitsevaluation
+- Integration von Probly
+- Integration eines realen Verkehrsdatensatzes
+- Integration von zwei panoptischen Modellarchitekturen
+- Native Baseline für beide Modelle
+- Zwei kompatible Probly-Methoden
+- Automatisierte Benchmark-Ausführung
+- Automatisierte Ergebnisdarstellung
+- HTML-Bericht
+- Python-API
+- Konfigurierbarer Benchmark-Aufruf
+- Softwaretests
+- Dokumentation zur Nutzung und Erweiterung
+- Tatsächlich ausgeführter Referenzbenchmark
+
+Der angestrebte Referenzversuch besteht aus:
+
+Modell A:
+- Native Baseline
+- Probly Methode 1
+- Probly Methode 2
+
+Modell B:
+- Native Baseline
+- Probly Methode 1
+- Probly Methode 2
+
+Somit ergeben sich sechs Modell-Methoden-Kombinationen.
+
+Die beiden Methoden sollen nach Möglichkeit mit beiden
+Modellen funktionieren.
+
+Falls eine konkrete Kombination nicht kompatibel oder
+wissenschaftlich nicht sinnvoll ist, muss dies
+transparent dokumentiert werden.
+
+Ersetze eine nicht funktionierende Methode nicht
+stillschweigend durch eine andere.
+
+Kennzeichne nicht implementierte oder inkompatible
+Kombinationen ausdrücklich.
+
+## 5.2 Erweiterungen
+
+Nach Fertigstellung des Grundprodukts sollen folgende
+Erweiterungen untersucht und, soweit sinnvoll, umgesetzt
+werden:
+
+Priorität 1:
+- CARLA-Datensatzadapter
+- Reproduzierbare Verkehrsszenarien
+- Industriell orientierte automobile Testszenarien
+
+Priorität 2:
+- Pixelweise Unsicherheitsbestimmung und Evaluation
+- Zusätzliche Unsicherheitsmetriken
+- Erweiterte Analyse unbekannter Situationen
+- Vergleich unterschiedlicher Umgebungsbedingungen
+
+Priorität 3:
+- Weitere Probly-Methoden
+- Weitere panoptische Modellarchitekturen
+- Generische und wiederverwendbare Adapterkomponenten
+
+Priorität 4:
+- Unterstützung semantischer Segmentierung
+- Unterstützung von Instanzsegmentierung
+
+Priorität 5:
+- Interaktive Visualisierung oder Dashboard
+- Weitere robotische Anwendungsgebiete
+- Demonstration anhand eines segmentierungsbasierten
+  Roboterarms
+
+Beginne nicht mit diesen Erweiterungen, solange die
+wesentlichen Funktionalitäten des Grundprodukts fehlen.
+
+---
+
+# 6. Grundlegende Arbeitsweise
+
+Bevor du mit der Implementierung beginnst, analysiere
+das vorhandene Repository.
+
+Prüfe insbesondere:
+
+- Repository-Struktur
+- README-Dateien
+- AGENTS.md oder CLAUDE.md
+- Projektkonfiguration
+- pyproject.toml
+- Abhängigkeiten
+- Vorhandene Tests
+- Vorhandene Beispiele
+- Coding Conventions
+- Probly Predictors
+- Probly Transformations
+- Probly Methods
+- Probly Representations
+- Probly Quantification
+- Probly Evaluation
+- Probly Metrics
+- Probly Calibration
+- Vorhandene Benchmark-Funktionalitäten
+- Gegebenenfalls vorhandenes Paket probly_benchmark
+
+Untersuche, welche Funktionalitäten bereits existieren.
+
+Implementiere keine Funktionen erneut, wenn eine funktional
+geeignete Implementierung bereits vorhanden ist.
+
+Prüfe die tatsächliche installierte Probly-Version und
+den aktuellen Stand des Forks.
+
+Verlasse dich nicht ausschließlich auf die Dokumentation
+einer anderen Probly-Version.
+
+Verwende die tatsächlich vorhandenen Funktionen und
+Schnittstellen.
+
+Erfinde keine Probly-APIs, Importpfade oder Funktionsnamen.
+
+Prüfe außerdem:
+
+- Git-Status
+- Bereits vorhandene lokale Änderungen
+- Aktuellen Branch
+- Python-Version
+- Installierte PyTorch-Version
+- Verfügbarkeit von CPU und GPU
+- CUDA-Verfügbarkeit
+- Verfügbarkeit von Hugging Face Transformers
+- Speicherbedarf der vorgesehenen Modelle
+- Verfügbarkeit der benötigten Datensätze
+
+Verändere keine fremden oder unbeteiligten
+Repository-Dateien unnötig.
+
+Überschreibe keine vorhandenen Änderungen anderer
+Entwickler.
+
+Führe keine destruktiven Git-Befehle aus.
+
+Überlege basierend auf der vorhandenen Repository-Struktur,
+ob das Benchmark-Framework:
+
+- Als separates Package innerhalb des Repositorys,
+- Als Erweiterung eines vorhandenen Benchmark-Pakets,
+- Oder als eigenständiges, von Probly abhängiges Modul
+
+umgesetzt werden sollte.
+
+Begründe diese Entscheidung vor der Implementierung.
+
+Die Kernbibliothek Probly soll durch die Entwicklung des
+Benchmarks nicht unnötig verändert oder destabilisiert
+werden.
+
+---
+
+# 7. Technische Architektur
+
+Die Architektur soll möglichst nah an folgendem Konzept
+orientiert sein:
+
+```mermaid
+flowchart TD
+
+    A[Reale Datensätze]
+    B[Simulierte Datensätze]
+
+    A --> C[Dataset Interface]
+    B --> C
+
+    C --> D[Benchmark Runner]
+
+    E[Mask2Former Adapter] --> F[Model Interface]
+    G[Model B Adapter] --> F
+    H[Custom Model Adapter] --> F
+
+    F --> D
+
+    I[Native Baseline] --> J[Method Interface]
+    K[Probly Method A] --> J
+    L[Probly Method B] --> J
+
+    J --> D
+
+    D --> M[Unified Prediction Format]
+
+    M --> N[Panoptic Evaluator]
+    M --> O[Uncertainty Evaluator]
+
+    C --> N
+    N --> O
+
+    N --> P[Benchmark Result]
+    O --> P
+
+    P --> Q[HTML Report]
+    P --> R[Machine-readable Results]
+```
+
+Das Diagramm beschreibt die logische Architektur.
+
+Die tatsächliche Ausführungsreihenfolge muss
+methodenspezifisch gestaltet werden.
+
+Insbesondere muss eine Modelltransformation wie MC Dropout
+vor den jeweiligen Modellvorhersagen angewendet werden.
+
+Eine nachträgliche Konfidenzkalibrierung kann dagegen auf
+bereits erzeugten Vorhersagen arbeiten.
+
+Das Modell darf nicht für alle Methoden zuerst vollständig
+ausgeführt und anschließend unabhängig von der Methode
+transformiert werden.
+
+Die Architektur soll folgende Komponenten enthalten:
+
+1. Dataset Interface
+2. Model Interface
+3. Uncertainty Method Interface
+4. Unified Prediction Format
+5. Panoptic Evaluator
+6. Uncertainty Evaluator
+7. Benchmark Engine
+8. Result Storage
+9. Report Generator
+10. Configuration System
+
+---
+
+# 8. Datensatzarchitektur
+
+Entwickle eine standardisierte Datensatzschnittstelle.
+
+Ein Dataset-Adapter soll mindestens liefern:
+
+- Eindeutige Sample-ID
+- Eingabebild
+- Bilddimensionen
+- Ground-Truth-Segmentierung
+- Segmentinformationen
+- Klasseninformationen
+- Optionale Szenarioinformationen
+- Optionale Sequenzinformationen
+- Optionale Umgebungsinformationen
+
+Das Framework soll nicht davon abhängig sein, wie ein
+Datensatz seine Daten intern speichert.
+
+Ein Dataset-Adapter soll die Konvertierung in ein
+gemeinsames Benchmark-Format übernehmen.
+
+## 8.1 Mögliches Datenmodell
+
+Die folgende Struktur dient ausschließlich als
+konzeptioneller Vorschlag.
+
+Passe sie an die vorhandene Repository-Architektur an.
+
+```python
+@dataclass
+class DatasetSample:
+    sample_id: str
+    image: Any
+    ground_truth: Any
+    metadata: dict
+```
+
+Entwickle bei Bedarf separate typisierte Strukturen:
+
+```python
+@dataclass
+class SegmentInfo:
+    segment_id: int
+    category_id: int
+    is_thing: bool
+    area: int | None = None
+    is_crowd: bool = False
+```
+
+```python
+@dataclass
+class PanopticAnnotation:
+    segment_map: Any
+    segments: list[SegmentInfo]
+```
+
+Prüfe, welche Datentypen sinnvoll sind.
+
+Bevorzuge eine klare und dokumentierte Verwendung von:
+
+- NumPy Arrays
+- PyTorch Tensors
+- PIL Images
+- Python Dataclasses
+- Python Protocols
+- Python Abstract Base Classes
+
+Vermeide unstrukturierte Dictionaries als zentrale
+öffentliche Schnittstelle, wenn typisierte Alternativen
+sinnvoller sind.
+
+Dokumentiere bei jeder relevanten Schnittstelle:
+
+- Input
+- Output
+- Datentyp
+- Dimensionen
+- Wertebereich
+- Klassen-ID-Konvention
+- Koordinaten- beziehungsweise Indexkonvention
+
+## 8.2 Cityscapes
+
+Integriere Cityscapes als ersten realen Verkehrsdatensatz.
+
+Offizielle Website:
+
+https://www.cityscapes-dataset.com/
+
+Offizielle Scripts:
+
+https://github.com/mcordts/cityscapesScripts
+
+Verwende nach Möglichkeit die offiziellen
+panoptischen Annotationen beziehungsweise den offiziellen
+Konverter.
+
+Implementiere:
+
+- Datensatz-Discovery
+- Zuordnung von RGB-Bildern und Annotationen
+- Validierung der Daten
+- Laden der panoptischen Segmentierung
+- Segmentmetadaten
+- Klassen-Mapping
+- Thing/Stuff-Unterscheidung
+- Crowd-Behandlung
+- Ignore-/Void-Behandlung
+
+Beachte ausdrücklich den Unterschied zwischen:
+
+- Ursprünglichen Cityscapes Class IDs
+- Training IDs
+- Modellklassen
+- Benchmarkklassen
+- Segment- beziehungsweise Instanz-IDs
+
+Diese IDs dürfen nicht unkontrolliert miteinander
+verwechselt werden.
+
+Segment-IDs sind nicht gleich Klassen-IDs.
+
+## 8.3 Datensatzsplits
+
+Unterstütze mindestens:
+
+- Development Split
+- Calibration Split
+- Evaluation Split
+
+Falls keine Methode Kalibrierungsdaten benötigt, kann der
+Calibration Split für diesen Versuch entfallen.
+
+Verhindere Data Leakage.
+
+Die Evaluation darf nicht auf denselben Daten erfolgen,
+die zuvor zur Kalibrierung verwendet wurden.
+
+Bei zeitlich oder räumlich zusammenhängenden Bildern:
+
+- Gruppiere Bilder nach Sequenzen.
+- Verhindere, dass stark korrelierte Szenen unkontrolliert
+  über verschiedene Splits verteilt werden.
+- Dokumentiere die Split-Erstellung.
+
+Prüfe, ob die vorgesehenen Checkpoints bereits auf
+bestimmten Cityscapes-Daten trainiert wurden.
+
+Berücksichtige, dass die Annotationen des offiziellen
+Cityscapes-Testsets nicht frei als gewöhnliche lokale
+Ground Truth verfügbar sind.
+
+Verwende für lokale Referenzversuche geeignete
+öffentlich annotierte Daten, die für die konkrete
+Evaluation sinnvoll sind.
+
+Dokumentiere, wenn ein lokaler Evaluation Split vom
+offiziellen Benchmark-Split abweicht.
+
+Behaupte in diesem Fall nicht, offizielle
+Leaderboard-Ergebnisse erzielt zu haben.
+
+## 8.4 Datenzugang
+
+Implementiere zunächst lokale Pfadkonfiguration.
+
+Der Nutzer soll vorhandene Cityscapes-Daten über einen
+konfigurierbaren Pfad bereitstellen können.
+
+Verlange keine Zugangsdaten im Quellcode.
+
+Automatisiere keine unautorisierten Downloads
+zugangsbeschränkter Datensätze.
+
+Wenn die Daten nicht verfügbar sind:
+
+- Dokumentiere den benötigten Datenzugang.
+- Implementiere und teste die Schnittstelle mit kleinen
+  künstlichen Testdaten.
+- Kennzeichne den realen Benchmark als noch nicht
+  ausgeführt.
+- Ermögliche die einfache spätere Ausführung.
+
+Behaupte nicht, einen echten Cityscapes-Benchmark
+ausgeführt zu haben, wenn lediglich synthetische
+Testdaten verwendet wurden.
+
+---
+
+# 9. Modellarchitektur und Modelladapter
+
+Entwickle eine standardisierte Modelladapterschnittstelle.
+
+Die Benchmark Engine soll keine Kenntnisse darüber
+benötigen, ob ein Modell intern beispielsweise:
+
+- Transformer
+- Convolutional Neural Network
+- Query-basierte Architektur
+- Mask-basierte Architektur
+
+verwendet.
+
+Die modellspezifischen Besonderheiten sollen im Adapter
+behandelt werden.
+
+Die Schnittstelle muss aber bei Bedarf Zugriff auf das
+zugrunde liegende Modell ermöglichen, damit
+Probly-Transformationen angewendet werden können.
+
+Ein reiner Black-Box-Adapter mit der einzigen Funktion
+predict(image) ist dafür möglicherweise nicht
+ausreichend.
+
+## 9.1 Konzeptionelle Schnittstelle
+
+Entwickle eine Architektur, die beispielsweise folgende
+Operationen unterstützt:
+
+```python
+class SegmentationModelAdapter:
+
+    def preprocess(self, image):
+        ...
+
+    def forward(self, inputs):
+        ...
+
+    def postprocess(self, raw_outputs):
+        ...
+
+    def predict(self, image):
+        ...
+
+    def get_model(self):
+        ...
+```
+
+Diese Funktionen sind Entwurfsvorschläge.
+
+Prüfe, ob weitere Methoden benötigt werden:
+
+- get_model_capabilities()
+- get_raw_logits()
+- get_class_probabilities()
+- get_native_confidences()
+- get_supported_segmentation_types()
+- get_supported_uncertainty_methods()
+- export_segment_predictions()
+- to_device()
+- set_eval_mode()
+
+Implementiere nicht alle Funktionen nur vorsorglich,
+wenn sie für das Projekt nicht benötigt werden.
+
+Nutze eine möglichst kleine, aber ausreichend flexible
+Schnittstelle.
+
+## 9.2 Modellunabhängigkeit
+
+Die Benchmark Engine soll nicht für jedes neue Modell
+angepasst werden müssen.
+
+Modelladapter dürfen sich unterscheiden.
+
+Verwende gegebenenfalls:
+
+- Abstrakte Basisklassen
+- Protocols
+- Komposition
+- Modellregistrierung
+- Factory Pattern, sofern sinnvoll
+
+Vermeide eine übermäßig komplizierte Vererbungshierarchie.
+
+Die zentrale Benchmark Engine soll keine umfangreichen
+Fallunterscheidungen dieser Art benötigen:
+
+```python
+if model_name == "mask2former":
+    ...
+
+elif model_name == "oneformer":
+    ...
+```
+
+Modellspezifisches Verhalten gehört primär in die
+entsprechenden Adapter.
+
+Modellauswahl und Registrierung dürfen selbstverständlich
+einen Modellnamen verwenden.
+
+## 9.3 Referenzmodell A: Mask2Former
+
+Erster Modellkandidat:
+
+Mask2Former
+
+Vorgesehener Checkpoint:
+
+facebook/mask2former-swin-small-cityscapes-panoptic
+
+https://huggingface.co/facebook/mask2former-swin-small-cityscapes-panoptic
+
+Prüfe:
+
+- Hugging Face Transformers Integration
+- Aktuelle Checkpoint-Verfügbarkeit
+- Lokale Ladefähigkeit
+- Speicherbedarf
+- Eingabedimensionen
+- Native Konfidenzwerte
+- Klasseninformationen
+- Raw Model Outputs
+- Verfügbarkeit von Klassenlogits und Maskenlogits
+- Panoptische Nachverarbeitung
+- Erforderliches Klassen-Mapping
+- Eignung für Probly-Transformationen
+
+Erstelle einen Mask2FormerAdapter.
+
+Dieser soll mindestens eine reguläre native
+panoptische Vorhersage erzeugen können.
+
+## 9.4 Referenzmodell B: OneFormer
+
+Bevorzugter zweiter Modellkandidat:
+
+OneFormer
+
+Möglicher Checkpoint:
+
+shi-labs/oneformer_cityscapes_swin_large
+
+https://huggingface.co/shi-labs/oneformer_cityscapes_swin_large
+
+Prüfe:
+
+- Panoptische Segmentierungsfunktionalität
+- Speicherbedarf
+- Native Modell-Outputs
+- Modellspezifische Vorverarbeitung
+- Task-spezifische Eingaben
+- Checkpoint-Kompatibilität
+- Probly-Kompatibilität
+- Klassen-Mapping zu Cityscapes
+
+Erstelle einen OneFormerAdapter, sofern das Modell
+technisch geeignet ist.
+
+Wenn OneFormer ungeeignet ist, untersuche geeignete
+Alternativen.
+
+Eine mögliche Alternative ist DETR Panoptic.
+
+Beachte jedoch, dass ein COCO-trainiertes Modell andere
+Trainingsdaten und Klassen besitzen kann.
+
+Bevorzuge für den Vergleich nach Möglichkeit Modelle,
+die auf einem vergleichbaren Datensatz trainiert wurden.
+
+Falls unterschiedliche Modellgrößen, Trainingsdaten
+oder Vortrainingsverfahren verwendet werden, dokumentiere
+dies als Einschränkung des wissenschaftlichen Vergleichs.
+
+Ein Vergleich trainierter Checkpoints ermöglicht nicht
+automatisch isolierte Aussagen über die Überlegenheit
+der jeweiligen Modellarchitektur.
+
+Informiere mich, wenn der zweite Modellkandidat
+problembedingt geändert werden sollte.
+
+## 9.5 Integration eigener Modelle
+
+Das Grundprodukt muss eine dokumentierte Möglichkeit
+bereitstellen, ein weiteres Modell hinzuzufügen.
+
+Erstelle eine ausführliche Anleitung:
+
+"How to integrate a custom segmentation model"
+
+Die Anleitung soll erklären:
+
+1. Welche Schnittstelle implementiert werden muss.
+2. Wie das Modell geladen wird.
+3. Welche Vorverarbeitung erforderlich ist.
+4. Wie die Modellvorhersagen ausgeführt werden.
+5. Wie die Outputs konvertiert werden.
+6. Wie Klassen-IDs zugeordnet werden.
+7. Wie native Konfidenzwerte übertragen werden.
+8. Wie Unsicherheitsmethoden angebunden werden.
+9. Wie der Adapter registriert wird.
+10. Wie ein Benchmark ausgeführt wird.
+11. Wie die Adapterimplementierung getestet wird.
+
+Erstelle zusätzlich einen einfachen, funktionierenden
+Beispieladapter.
+
+Ein künstlicher Testadapter darf verwendet werden, um
+die Erweiterbarkeit unabhängig von großen
+ML-Modellen nachzuweisen.
+
+---
+
+# 10. Standardisiertes Vorhersageformat
+
+Entwickle ein gemeinsames Datenformat für die
+Benchmark Engine.
+
+Das Format muss panoptische Segmentierung unterstützen.
+
+Es soll später erweiterbar sein, ohne unnötig alle
+zukünftigen Segmentierungsarten vollständig vorwegzunehmen.
+
+Ein möglicher Entwurf:
+
+```python
+@dataclass
+class PanopticPrediction:
+    segment_map: Any
+    segments: list
+    uncertainty_map: Any | None = None
+    metadata: dict | None = None
+```
+
+Die Segmentinformationen können beispielsweise enthalten:
+
+```python
+@dataclass
+class PredictedSegment:
+    segment_id: int
+    category_id: int
+    confidence: float | None = None
+    uncertainty: float | None = None
+    is_thing: bool | None = None
+```
+
+Ergänze bei Bedarf:
+
+- Existenzunsicherheit
+- Klassifikationsunsicherheit
+- Maskenunsicherheit
+- Gesamtunsicherheit
+- Geschätzte epistemische Unsicherheit
+- Geschätzte aleatorische Unsicherheit
+
+Diese Werte dürfen optional sein.
+
+Nicht jede Methode kann alle Unsicherheitskomponenten
+liefern.
+
+Eine fehlende Unsicherheitskomponente darf nicht
+stillschweigend durch null ersetzt werden.
+
+Unterscheide ausdrücklich:
+
+- Ein Wert von null
+- Ein nicht verfügbarer Wert
+- Eine nicht unterstützte Metrik
+- Ein nicht bestimmbarer Wert
+
+Dokumentiere:
+
+- Bedeutung aller Felder
+- Datentypen
+- Dimensionen
+- Wertebereiche
+- Anforderungen an die Segment-IDs
+- Konventionen für nicht bewertbare Pixel
+- Richtung des Unsicherheitsscores
+
+Ein höherer Unsicherheitswert soll innerhalb des
+Benchmarks grundsätzlich eine höhere Unsicherheit
+bedeuten.
+
+Methodenspezifische Umrechnungen müssen klar
+dokumentiert werden.
+
+Erfinde für native Modellscores keine probabilistische
+Bedeutung, die nicht nachgewiesen wurde.
+
+---
+
+# 11. Native Baseline
+
+Für jedes Modell muss eine native Baseline implementiert
+werden.
+
+Die native Baseline verwendet:
+
+- Den vortrainierten Checkpoint
+- Reguläre Inferenz
+- Reguläre Vorverarbeitung
+- Reguläre Nachverarbeitung
+- Keine zusätzliche Probly-Transformation
+
+Die native Baseline soll vorhandene Modellkonfidenzen
+auslesen und dokumentieren.
+
+Ein einfacher Unsicherheitsscore kann beispielsweise sein:
+
+u = 1 - confidence
+
+Dieser Zusammenhang darf verwendet werden, wenn der
+native Score tatsächlich im entsprechenden Wertebereich
+liegt und die Umrechnung methodisch sinnvoll ist.
+
+Beachte:
+
+- Native Konfidenz ist nicht automatisch kalibriert.
+- Native Konfidenz ist nicht automatisch epistemische
+  Unsicherheit.
+- 1 minus Konfidenz ist zunächst ein Unsicherheitsscore.
+- Ein niedriger Klassifikationsscore ist nicht
+  zwangsläufig eine schlechte Maskenüberlappung.
+- Die Bedeutung von Segmentkonfidenzen kann zwischen
+  Modellarchitekturen variieren.
+
+Vergleiche bei unterschiedlichen Score-Definitionen
+hauptsächlich die Qualität ihrer Fehlererkennung und
+Kalibrierung anhand derselben definierten Zielgröße.
+
+Vermeide unbegründete Aussagen aus einem bloßen Vergleich
+der durchschnittlichen nativen Konfidenzwerte
+verschiedener Modelle.
+
+Dokumentiere bei jedem Modell:
+
+- Herkunft des Scores
+- Bedeutung des Scores
+- Mathematische Definition, soweit bekannt
+- Verwendete Umrechnung zur Unsicherheit
+- Einschränkungen
+
+Prüfe die Behandlung zusammengeführter Stuff-Segmente.
+
+Ein einzelner Query-Score darf nicht ungeprüft als
+Konfidenz einer aus mehreren Queries erzeugten Fläche
+interpretiert werden.
+
+---
+
+# 12. Unsicherheitsmethoden und Probly-Integration
+
+Entwickle eine separate Schnittstelle für die
+Unsicherheitsmethoden.
+
+Diese Schnittstelle soll verschiedene Formen der
+Unsicherheitsbestimmung unterstützen.
+
+Möglicher konzeptioneller Aufbau:
+
+```python
+class UncertaintyMethod:
+
+    def supports(self, model_adapter):
+        ...
+
+    def prepare(self, model_adapter, calibration_data=None):
+        ...
+
+    def predict(self, image):
+        ...
+
+    def get_metadata(self):
+        ...
+```
+
+Passe die tatsächliche Schnittstelle an die vorhandenen
+Probly-APIs und die erforderlichen Arbeitsabläufe an.
+
+Berücksichtige, dass unterschiedliche Methoden
+unterschiedliche Ausführungsphasen benötigen:
+
+- Modelltransformation
+- Optionales Training oder Fine-Tuning
+- Optionale Kalibrierung
+- Einfache oder mehrfache Modellinferenz
+- Repräsentation der Vorhersagen
+- Quantifizierung der Unsicherheit
+- Nachverarbeitung
+- Evaluation
+
+Die einzelnen Methoden sollen unterschiedliche
+Ausführungsstrategien besitzen können.
+
+## 12.1 Nutzung von Probly
+
+Verwende bestehende Probly-Funktionalitäten, sofern diese
+für den jeweiligen Anwendungsfall geeignet sind:
+
+- Transformation
+- Method
+- Predictor
+- Representation
+- Representer
+- Quantification
+- Calibration
+- Evaluation
+- Metrics
+
+Prüfe die exakten Importpfade im lokalen Repository.
+
+Erfinde keine Funktionen wie:
+
+```python
+probly.panoptic_mc_dropout(...)
+```
+
+Nur weil eine solche Funktion konzeptionell sinnvoll
+wäre, bedeutet das nicht, dass sie bereits existiert.
+
+Falls Probly keine direkte Unterstützung für komplexe
+Segmentierungsausgaben besitzt, entwickle geeigneten
+Glue Code.
+
+Die eigentliche Projektleistung besteht wesentlich in
+dieser Integration.
+
+Vermeide eine reine Neuentwicklung aller
+Unsicherheitsmethoden außerhalb von Probly.
+
+Das Benchmark-Framework soll Probly tatsächlich nutzen.
+
+Falls eine benötigte Funktion nicht in Probly existiert,
+prüfe, ob eine kleine, klar abgegrenzte Erweiterung
+sinnvoll ist.
+
+Dokumentiere dann:
+
+- Welche Funktionalität fehlt.
+- Warum eine Erweiterung benötigt wird.
+- Welche Schnittstelle implementiert wurde.
+- Wie diese Erweiterung getestet wird.
+- Ob sie allgemein für Probly sinnvoll ist oder nur
+  innerhalb des Segmentierungsbenchmarks benötigt wird.
+
+## 12.2 Methodenkompatibilität
+
+Implementiere eine explizite Kompatibilitätsprüfung.
+
+Das Framework darf nicht annehmen, dass jede Methode mit
+jedem Modell funktioniert.
+
+Berücksichtige:
+
+- Zugriff auf das zugrunde liegende Modell
+- Modell-Backend
+- Ausgabeformat
+- Verfügbarkeit von Logits
+- Verfügbarkeit geeigneter Layer
+- Verfügbarkeit geeigneter Features
+- Erforderliche Kalibrierungsdaten
+- Erforderliches erneutes Training
+- Hardwareanforderungen
+
+Erstelle eine Kompatibilitätsmatrix.
+
+Beispiel:
+
+| Modell | Baseline | MC Dropout | Methode 2 |
+|--------|----------|------------|----------|
+| Mask2Former | Supported | To be verified | To be verified |
+| OneFormer | Supported | To be verified | To be verified |
+
+Aktualisiere diese Matrix anhand tatsächlich geprüfter
+Implementierungen.
+
+Kennzeichne Ergebnisse beispielsweise als:
+
+- Supported
+- Experimentally verified
+- Requires adaptation
+- Requires fine-tuning
+- Unsupported
+- Not tested
+
+Unterscheide klar zwischen dokumentierter und praktisch
+verifizierter Kompatibilität.
+
+---
+
+# 13. Probly-Methode 1: Monte Carlo Dropout
+
+Monte Carlo Dropout ist der bevorzugte erste
+Methodenkandidat.
+
+Ziel ist es, durch stochastische Modellvorhersagen eine
+Aussage über Modellunsicherheit beziehungsweise
+Unsicherheitskomponenten abzuleiten.
+
+## 13.1 Machbarkeitsprüfung
+
+Prüfe vor der Implementierung für beide Referenzmodelle:
+
+- Welche Dropout-Schichten existieren.
+- Welche Dropout-Raten konfiguriert sind.
+- Ob diese Schichten während des relevanten
+  Inferenzpfades verwendet werden.
+- Ob die Schichten im vortrainierten Modell tatsächlich
+  mit einer positiven Dropout-Rate trainiert wurden.
+- Ob Probly geeignete Schichten aktivieren oder
+  transformieren kann.
+- Ob zusätzliche Dropout-Schichten benötigt werden.
+
+Beachte:
+
+Bei bestimmten veröffentlichten Mask2Former-Checkpoints
+wurde eine Dropout-Rate von 0.0 dokumentiert.
+
+Verifiziere dies am tatsächlich verwendeten Checkpoint.
+
+Ein bloßes Aktivieren von Dropout-Schichten mit einer
+Dropout-Rate von 0 erzeugt keine stochastische Variation.
+
+Prüfe zunächst, ob verwendete vorhandene Dropout-Schichten
+mit einer sinnvollen Rate aktiviert werden können.
+
+Prüfe danach, ob Probly eine nachträgliche
+Dropout-Transformation unterstützt.
+
+Wenn neue Dropout-Schichten eingefügt werden, darf nicht
+automatisch davon ausgegangen werden, dass die entstehende
+Unsicherheit wissenschaftlich aussagekräftig ist.
+
+Untersuche die Auswirkungen anhand einer Baseline.
+
+Falls erforderlich, untersuche ein gezieltes Fine-Tuning.
+
+Bevorzuge vortrainierte Modelle und begrenzte
+Modellanpassungen gegenüber vollständigem Training von
+Grund auf.
+
+Ein vollständiges Training soll nicht ohne gute
+Begründung erfolgen.
+
+## 13.2 Stochastische Inferenz
+
+Die Anzahl der Durchläufe und die Dropout-Rate müssen
+konfigurierbar sein.
+
+Beispielsweise:
+
+```yaml
+method:
+  name: mc_dropout
+  num_samples: 20
+  dropout_rate: 0.1
+```
+
+Verwende diese Parameter nur, wenn sie für die konkret
+gewählte Implementierung anwendbar sind.
+
+Eine Rate von 0.1 ist ein möglicher Startwert und
+keine wissenschaftlich validierte Vorgabe für alle
+Modelle.
+
+Unterstütze kleinere Einstellungen für Smoke Tests.
+
+Beispielsweise:
+
+- 3 Durchläufe für technische Funktionstests
+- 10 Durchläufe für erste Untersuchungen
+- 20 oder mehr Durchläufe für Referenzexperimente,
+  abhängig von Qualität und Rechenaufwand
+
+Setze nicht einfach das gesamte Modell in den
+Trainingsmodus.
+
+Stelle sicher, dass unerwünschte Trainingsmoduseffekte
+vermieden werden, beispielsweise die Veränderung von
+Normalisierungsstatistiken.
+
+Aktiviere gezielt die für die Unsicherheitsmethode
+erforderlichen stochastischen Komponenten.
+
+Verändere nicht unbeabsichtigt den Zustand der Baseline.
+
+## 13.3 Technischer Funktionstest
+
+Führe denselben Input mehrfach durch das Modell aus.
+
+Prüfe zunächst die native Baseline:
+
+- Identische Eingabe
+- Identische Modellparameter
+- Identischer Inferenzmodus
+- Identische Konfiguration
+- Erwartung: innerhalb sinnvoller numerischer Toleranzen
+  reproduzierbare Outputs
+
+Prüfe anschließend MC Dropout:
+
+- Identische Eingabe
+- Mehrere stochastische Durchläufe
+- Erwartung: eine messbare Variation geeigneter
+  Modelloutputs
+
+Untersuche nicht ausschließlich die finalen Masken.
+
+Prüfe gegebenenfalls auch:
+
+- Klassenlogits
+- Klassenwahrscheinlichkeiten
+- Maskenlogits
+- Segmentkonfidenzen
+
+Identische finale Segmentierungsmasken bedeuten nicht
+notwendigerweise, dass sämtliche darunterliegenden
+probabilistischen Outputs identisch sind.
+
+Wenn keine relevante Variation auftritt, diagnostiziere
+die Ursache.
+
+Kennzeichne die Methode in diesem Fall nicht als
+funktionierenden MC-Dropout-Referenzversuch.
+
+## 13.4 Aggregation panoptischer Vorhersagen
+
+Dies ist eine besonders kritische technische
+Herausforderung.
+
+Bei mehreren stochastischen Durchläufen können:
+
+- Unterschiedliche Objektinstanzen entstehen.
+- Objekte verschwinden.
+- Neue Objekte erscheinen.
+- Segment-IDs wechseln.
+- Klassen wechseln.
+- Maskengrenzen variieren.
+- Unterschiedliche Anzahlen von Segmenten entstehen.
+
+Segment-IDs verschiedener Durchläufe sind nicht
+automatisch miteinander vergleichbar.
+
+Addiere oder mittlere niemals Segment-IDs.
+
+Ordne ebenfalls Query-Indizes verschiedener
+Vorhersagen nicht ungeprüft einander zu.
+
+Untersuche unterschiedliche sinnvolle
+Aggregationsstrategien.
+
+Mögliche Ansätze:
+
+A. Pixelbasierte Repräsentation:
+
+- Überführe geeignete Raw Model Outputs in einen
+  gemeinsamen pixelweisen Klassenraum.
+- Verwende eine dokumentierte und methodisch
+  begründete Wahrscheinlichkeitsrepräsentation.
+- Bestimme daraus Unsicherheitswerte.
+- Weise Unsicherheitswerte gegebenenfalls den
+  jeweiligen panoptischen Segmenten zu.
+
+B. Segmentbasiertes Matching:
+
+- Definiere eine Referenzvorhersage.
+- Ordne Segmente anderer Durchläufe anhand
+  geeigneter Kriterien zu.
+- Berücksichtige Klassen-ID und Maskenüberlappung.
+- Untersuche nicht zugeordnete Segmente.
+- Dokumentiere die Behandlung von Existenzunsicherheit.
+
+C. Aggregierte probabilistische Vorhersage:
+
+- Entwickle nur dann eine aggregierte panoptische
+  Segmentierung, wenn ein vertretbares Verfahren
+  zur Erhaltung von Instanzidentitäten und
+  Segmentgrenzen vorliegt.
+
+Wähle die für das Grundprodukt am besten geeignete,
+praktisch realisierbare und wissenschaftlich
+nachvollziehbare Methode.
+
+Begründe die Entscheidung.
+
+Vermeide unnötig komplexe Aggregationsverfahren, wenn
+eine kleinere saubere Referenzimplementierung genügt.
+
+Unterscheide ausdrücklich:
+
+- Segmentweise Unsicherheit
+- Pixelweise Klassenunsicherheit
+- Instanzunsicherheit
+- Maskenunsicherheit
+- Existenzunsicherheit
+
+Bezeichne eine rein pixelweise Klassenunsicherheit
+nicht automatisch als Unsicherheit der gesamten
+panoptischen Instanzvorhersage.
+
+## 13.5 Referenzvorhersage und Vergleichbarkeit
+
+Dokumentiere, welche Segmentierungsmaske gemeinsam mit
+der ermittelten Unsicherheit bewertet wird.
+
+Mögliche Varianten:
+
+- Native deterministische Referenzmaske mit einem
+  zusätzlichen Unsicherheitsscore.
+- Eine ausgewählte stochastische Vorhersage.
+- Aggregierte Modellvorhersage.
+
+Diese Varianten besitzen unterschiedliche
+wissenschaftliche Bedeutungen.
+
+Wenn die native Maske unverändert bleibt, bewerte die
+Qualität der Unsicherheitsinformation für genau diese
+Maske.
+
+Wenn die Methode eine neue Segmentierungsmaske erzeugt,
+bewerte die tatsächlich von dieser Methode erzeugte Maske.
+
+Vergleiche dann sowohl mögliche Änderungen der
+Segmentierungsleistung als auch der Unsicherheitsqualität.
+
+Vermische beide Fälle nicht unkommentiert.
+
+## 13.6 Unsicherheitsquantifizierung
+
+Prüfe, welche Probly-Repräsentationen sich für die
+erzeugten Modelloutputs eignen.
+
+Untersuche bei geeigneten Wahrscheinlichkeitsverteilungen:
+
+- Predictive Entropy
+- Expected Entropy
+- Mutual Information
+
+Zur Orientierung:
+
+Total uncertainty:
+H(mean predictive distribution)
+
+Expected conditional entropy:
+mean entropy of predictive samples
+
+Mutual Information:
+H(mean predictive distribution)
+minus
+mean entropy of predictive samples
+
+Diese Formeln dürfen nur auf geeignete,
+korrekt interpretierte Wahrscheinlichkeitsverteilungen
+angewendet werden.
+
+Verwende nach Möglichkeit vorhandene
+Probly-Implementierungen.
+
+Dokumentiere die zugrunde liegenden Annahmen.
+
+Bezeichne diese Größen gegebenenfalls als Schätzungen
+beziehungsweise Approximationen epistemischer und
+aleatorischer Unsicherheit.
+
+Erfinde keine exakte Zerlegung der Unsicherheit, wenn
+diese aus der vorhandenen Repräsentation nicht
+bestimmt werden kann.
+
+---
+
+# 14. Probly-Methode 2
+
+Die zweite Methode wurde noch nicht verbindlich
+festgelegt.
+
+Untersuche die vorhandenen Probly-Methoden.
+
+Mögliche Kandidaten:
+
+- Deep Ensembles
+- DropConnect
+- SubEnsemble
+- BatchEnsemble
+- Temperature Scaling
+- Platt Scaling
+- Weitere in der eingesetzten Probly-Version vorhandene
+  geeignete Methoden
+
+Erstelle eine Vergleichstabelle mit:
+
+- Technischer Kompatibilität zu Mask2Former
+- Technischer Kompatibilität zu Modell B
+- Erforderlichem Modellzugriff
+- Erforderlichem Training
+- Erforderlichen Kalibrierungsdaten
+- Rechenaufwand
+- Speicherbedarf
+- Art der ermittelten Unsicherheit
+- Wissenschaftlicher Aussagekraft
+- Implementierungsrisiko
+
+Bevorzuge eine Methode, die:
+
+- Mit beiden Referenzmodellen sinnvoll integrierbar ist.
+- Die bestehende Probly-Funktionalität tatsächlich nutzt.
+- Eine nachvollziehbare Unsicherheitsbewertung ermöglicht.
+- Reproduzierbar getestet werden kann.
+
+Unterscheide zwischen:
+
+- Methoden zur Bestimmung von Unsicherheit.
+- Methoden zur Kalibrierung vorhandener Konfidenzen.
+- Methoden, die neue probabilistische Vorhersagen
+  erzeugen.
+
+Beispielsweise kann Platt Scaling die Kalibrierung
+verbessern.
+
+Eine monotone Kalibrierung verändert jedoch nicht
+automatisch die Rangfolge unsicherer Vorhersagen und
+verbessert deshalb nicht zwangsläufig AUROC oder
+Selective Prediction.
+
+Eine Kalibrierungsmethode ist kein direkter Ersatz für
+epistemische Unsicherheitsquantifizierung.
+
+Falls eine Kalibrierungsmethode als zweite Methode
+ausgewählt wird, dokumentiere diese Einschränkung.
+
+Falls Deep Ensembles ausgewählt werden, beachte:
+
+- Ein Deep Ensemble besteht aus mehreren geeignet
+  trainierten Modellinstanzen.
+- Unterschiedliche Modellarchitekturen bilden nicht
+  automatisch eine kontrollierte Deep-Ensemble-Baseline.
+- Mehrfaches Laden desselben deterministischen Checkpoints
+  erzeugt kein sinnvolles Deep Ensemble.
+
+Wähle die zweite Methode anhand der tatsächlichen
+Repository-Funktionalitäten und Machbarkeit aus.
+
+Stelle mir vor der endgültigen Festlegung eine kurze
+begründete Empfehlung vor.
+
+Die Entwicklung der übrigen Benchmark-Komponenten soll
+nicht unnötig von dieser Entscheidung blockiert werden.
+
+---
+
+# 15. Panoptische Evaluation
+
+Implementiere eine standardisierte Evaluation der
+Panoptic Segmentation.
+
+Verwende nach Möglichkeit eine etablierte
+Referenzimplementierung.
+
+Offizielle COCO Panoptic API:
+
+https://github.com/cocodataset/panopticapi
+
+Prüfe alternativ die vorhandenen Cityscapes-Evaluationen.
+
+Verwende keine unnötig selbst entwickelte, vereinfachte
+Panoptic-Quality-Implementierung, wenn eine geeignete
+offizielle Implementierung verfügbar ist.
+
+Falls Anpassungen erforderlich sind, dokumentiere und
+teste diese.
+
+## 15.1 Segment-Matching
+
+Die vorhergesagten Segmente müssen der Ground Truth
+zugeordnet werden.
+
+Berücksichtige die Regeln des gewählten offiziellen
+Evaluators.
+
+Ein regulärer Treffer setzt beispielsweise voraus:
+
+- Gleiche semantische Klasse.
+- Ausreichende Maskenüberlappung, nach den offiziellen
+  Regeln üblicherweise IoU > 0.5.
+
+Intersection over Union:
+
+IoU = Intersection / Union
+
+Achte auf:
+
+- Exakte Matching-Regeln
+- Crowd-Segmente
+- Void-Bereiche
+- Ignorierte Bildbereiche
+- Nicht bewertbare Klassen
+- Zusammengeführte Stuff-Segmente
+- Nicht erkannte Objekte
+- Doppelte und falsche Vorhersagen
+
+Verwende die Zuordnung des Panoptic Evaluators ebenfalls
+für segmentbasierte Unsicherheitsbewertungen.
+
+Vermeide zwei unabhängige Matching-Implementierungen
+mit möglicherweise widersprüchlichen Trefferdefinitionen.
+
+## 15.2 Segmentierungsmetriken
+
+Implementiere beziehungsweise integriere mindestens:
+
+- Panoptic Quality (PQ)
+- Segmentation Quality (SQ)
+- Recognition Quality (RQ)
+
+Die Metriken sollen ausgewiesen werden für:
+
+- Gesamte Segmentierung
+- Things
+- Stuff
+- Einzelne Klassen
+
+Panoptic Quality lautet konzeptionell:
+
+PQ =
+Summe der IoU-Werte gematchter Segmente
+/
+(TP + 0.5 FP + 0.5 FN)
+
+Verwende die offiziellen Regeln der klassenweisen
+Berechnung und Aggregation.
+
+Implementiere zusätzlich:
+
+- True Positives (TP)
+- False Positives (FP)
+- False Negatives (FN)
+- Precision
+- Recall
+- Miss Rate = 1 - Recall
+- False Discovery Rate = 1 - Precision
+
+Beachte:
+
+False Discovery Rate ist nicht dasselbe wie die
+klassische False Positive Rate.
+
+Verwende die Begriffe korrekt.
+
+Bei nicht definierten Metriken, insbesondere einer
+Division durch null:
+
+- Kein künstlicher Wert.
+- Keine unkommentierte Null.
+- Kennzeichne die Metrik als nicht verfügbar
+  beziehungsweise nicht bestimmbar.
+
+Dokumentiere die Anzahl bewerteter Objekte und Bilder.
+
+---
+
+# 16. Unsicherheitsevaluation
+
+Die Unsicherheitsevaluation soll eine eigenständige
+Komponente des Benchmarks sein.
+
+Sie soll nach Möglichkeit vorhandene
+Probly-Evaluationsfunktionen verwenden.
+
+Das Grundprodukt arbeitet zunächst auf klar definierter
+Segmentebene.
+
+Falls für die Unsicherheitsbestimmung intern pixelweise
+Repräsentationen benötigt werden, dürfen diese verwendet
+werden.
+
+Eine vollständige pixelweise Benchmark-Evaluation ist
+eine mögliche Erweiterung.
+
+## 16.1 Segmentbasierte Zielvariable
+
+Für jedes bewertbare vorhergesagte Segment:
+
+- Ermittle dessen Konfidenz oder Unsicherheit.
+- Ermittle anhand des panoptischen Matchings, ob das
+  Segment korrekt vorhergesagt wurde.
+
+Mögliche Zielvariable:
+
+y = 1: korrekte Vorhersage
+y = 0: fehlerhafte Vorhersage
+
+Für eine Fehlererkennung kann zusätzlich definiert werden:
+
+error = 1 - y
+
+Die Verwendung und Richtung der Scores muss für jede
+Metrik eindeutig sein.
+
+Speichere beispielsweise:
+
+| image_id | segment_id | class_id | confidence |
+| uncertainty | correct | iou |
+
+Diese Tabelle bildet eine wichtige Schnittstelle
+zwischen panoptischer Segmentierung und
+Probly-Evaluation.
+
+Behandle vollständig übersehene Objekte separat.
+
+Ein False Negative besitzt kein vorhergesagtes
+Objektsegment und somit nicht automatisch einen
+nativen Segmentkonfidenzwert.
+
+Erfinde keine Konfidenzen für nicht vorhandene Segmente.
+
+Weise die Einschränkung der segmentbasierten
+Unsicherheitsevaluation im Ergebnisbericht ausdrücklich
+aus.
+
+## 16.2 Kalibrierung
+
+Untersuche, ob gemeldete Konfidenzen zur beobachteten
+Trefferwahrscheinlichkeit passen.
+
+Verwende geeignete Metriken und Visualisierungen:
+
+- Brier Score
+- Reliability Diagram
+- Gegebenenfalls Expected Calibration Error (ECE)
+- Gegebenenfalls Negative Log-Likelihood (NLL)
+
+Binärer Brier Score:
+
+Brier = mean((p - y)^2)
+
+Die Größe p muss eine als Wahrscheinlichkeit
+interpretierte Konfidenz für die definierte
+binäre Zielvariable sein.
+
+Kalibrierung der Segmentkorrektheit ist nicht automatisch
+identisch mit Kalibrierung semantischer
+Klassenwahrscheinlichkeiten.
+
+Prüfe die tatsächliche Semantik vorhandener
+Probly-Kalibrierungsmetriken.
+
+Verwende sie nur, wenn sie zur definierten
+Segmentkorrektheitsaufgabe passen.
+
+Verwende nicht blind eine gewöhnliche
+Top-1-Klassifikationskalibrierung, wenn eigentlich
+die Korrektheit einer festgelegten Segmentvorhersage
+bewertet werden soll.
+
+Zeige im Reliability Diagram:
+
+- Konfidenzintervalle
+- Mittlere Konfidenz pro Intervall
+- Tatsächlich beobachtete Trefferquote
+- Anzahl der Vorhersagen pro Intervall
+- Ideale Kalibrierungsdiagonale
+
+Verwende vergleichbare Bin-Konfigurationen über
+verschiedene Varianten.
+
+Lerne Kalibrierungsparameter ausschließlich anhand
+der Kalibrierungsdaten.
+
+## 16.3 Error Detection
+
+Untersuche, ob falsche Vorhersagen systematisch höhere
+Unsicherheitswerte besitzen als richtige Vorhersagen.
+
+Implementiere beziehungsweise integriere:
+
+- ROC Curve
+- AUROC
+- Precision-Recall Curve
+- AUPRC oder Average Precision, eindeutig spezifiziert
+
+Definiere fehlerhafte Vorhersagen als positive Klasse,
+sofern die verwendete Metrik entsprechend ausgerichtet
+ist.
+
+Prüfe die Score-Richtung.
+
+Hohe Unsicherheit soll eine fehlerhafte Vorhersage
+signalisieren.
+
+Vergleiche für AUPRC beziehungsweise Average Precision
+auch die Häufigkeit fehlerhafter Vorhersagen.
+
+Dokumentiere bei fehlenden positiven oder negativen
+Beispielen, dass bestimmte Kennzahlen nicht
+bestimmbar sind.
+
+## 16.4 Selective Prediction
+
+Verwende nach Möglichkeit die vorhandene
+Probly-Funktionalität für Selective Prediction.
+
+Untersuche:
+
+Kann die Fehlerrate reduziert werden, wenn die
+unsichersten Vorhersagen zurückgehalten werden?
+
+Implementiere:
+
+- Coverage
+- Risk
+- Risk-Coverage-Kurve
+- Area Under the Risk-Coverage Curve (AURC)
+
+Coverage:
+
+Anteil akzeptierter Vorhersagen.
+
+Risk:
+
+Fehlerrate beziehungsweise definierter Verlust
+akzeptierter Vorhersagen.
+
+Verwende eine klar dokumentierte Loss-Definition.
+
+Mögliche einfache Definition:
+
+loss = 1 bei einem fehlerhaften Segment
+loss = 0 bei einem korrekten Segment
+
+Vergleiche die Risk-Coverage-Kurve nach Möglichkeit mit:
+
+- Random rejection
+- Gegebenenfalls einer idealen Sortierung
+
+Dokumentiere die ursprüngliche Fehlerrate bei
+vollständiger Coverage.
+
+Beachte, dass AURC von der ursprünglichen
+Modellfehlerrate beeinflusst wird.
+
+Unterscheide damit auch Modellgenauigkeit und Qualität
+der Unsicherheitsrangfolge.
+
+Eine segmentbasierte Selective Prediction bedeutet
+zunächst die Auswertung akzeptierter vorhergesagter
+Segmente.
+
+Sie ist keine vollständige Simulation eines sicheren
+Fahr- oder Roboterverhaltens.
+
+Fehlende Objekte werden dadurch nicht automatisch
+berücksichtigt.
+
+## 16.5 OOD Detection
+
+Bereite eine Schnittstelle für
+Out-of-Distribution Detection vor.
+
+Unterscheide:
+
+- In-Distribution Data (ID)
+- Out-of-Distribution Data (OOD)
+- Domain Shift
+- Distribution Shift
+- Unbekannte Objekte oder Klassen
+- Herausfordernde, aber möglicherweise bekannte
+  Umgebungsbedingungen
+
+Bezeichne nicht jede schlechte Wetterbedingung
+automatisch als OOD.
+
+Die Einordnung hängt von den Trainingsdaten und dem
+konkreten Modell ab.
+
+Für OOD-Evaluation soll es beispielsweise möglich sein:
+
+- Definierte ID- und OOD-Datensätze bereitzustellen.
+- Definierte OOD-Szenarien zu evaluieren.
+- Bildweise Unsicherheit zu aggregieren.
+- Bei geeigneten Annotationen objektweise oder pixelweise
+  OOD-Erkennung zu untersuchen.
+
+Verwende nach Möglichkeit:
+
+- Probly OOD Evaluation
+- AUROC
+- Precision-Recall-Metriken
+- Gegebenenfalls FPR@95TPR
+
+Dokumentiere die verwendete Ebene:
+
+- Bildweise
+- Segmentweise
+- Pixelweise
+
+Vermische diese Ebenen nicht in der Ergebnisdarstellung.
+
+Falls keine geeigneten ID-/OOD-Daten verfügbar sind,
+kennzeichne OOD Detection als nicht ausgeführten
+Benchmark-Bestandteil.
+
+OOD Detection ist nur dann Bestandteil des
+Referenzberichts, wenn die Datenbasis und Definition
+wissenschaftlich vertretbar sind.
+
+---
+
+# 17. Laufzeitmessung
+
+Ermittle die Rechenkosten jeder Modell-Methoden-Kombination.
+
+Unterscheide mindestens:
+
+- Modellladezeit
+- Vorverarbeitung
+- Inferenz
+- Mehrfache stochastische Inferenz
+- Unsicherheitsquantifizierung
+- Nachverarbeitung
+- End-to-End-Zeit der Vorhersage
+
+Definiere eine gemeinsame Messgrenze für die
+End-to-End-Laufzeit.
+
+Beispielsweise:
+
+Vom bereits geladenen Eingabebild bis zur fertigen
+Segmentierung einschließlich Unsicherheitsinformation.
+
+Separat ausweisen:
+
+- Einmalige Modellladezeit
+- Einmalige Kalibrierung
+- Einmaliges Training oder Fine-Tuning
+- Berichterzeugung
+
+Verwende für Vergleichsmessungen:
+
+- Dieselbe Hardware
+- Dieselben Bilddaten
+- Gleiche Batchgröße, sofern vergleichbar
+- Dokumentierte Bildauflösung beziehungsweise
+  Vorverarbeitung
+- Warm-up-Durchläufe
+- Mehrere Wiederholungen
+- Geeignete GPU-Synchronisierung
+
+Dokumentiere:
+
+- Hardware
+- Device
+- PyTorch-Version
+- Batchgröße
+- Datentyp beziehungsweise Precision
+- Anzahl stochastischer Durchläufe
+- Median-Laufzeit
+- Gegebenenfalls Mean und Standardabweichung
+- Gegebenenfalls 95. Perzentil
+
+Optional:
+
+- Peak GPU Memory
+- System Memory
+- Durchsatz
+- Relative zusätzliche Laufzeit gegenüber Baseline
+
+Verwende keine fiktiven Laufzeitwerte als echte Ergebnisse.
+
+---
+
+# 18. Benchmark Engine
+
+Die Benchmark Engine ist das zentrale Element des
+Projekts.
+
+Sie soll die gesamte Durchführung koordinieren.
+
+Verantwortlichkeiten:
+
+1. Konfiguration laden.
+2. Datensatz initialisieren.
+3. Modelle initialisieren.
+4. Modell-Methoden-Kombinationen validieren.
+5. Erforderliche Kalibrierung vorbereiten.
+6. Baseline beziehungsweise Methode ausführen.
+7. Vorhersagen erzeugen.
+8. Vorhersagen in ein einheitliches Format überführen.
+9. Ground-Truth-Matching durchführen.
+10. Segmentierungsmetriken bestimmen.
+11. Unsicherheitsmetriken bestimmen.
+12. Laufzeiten erfassen.
+13. Ergebnisse speichern.
+14. Vergleichsbericht erzeugen.
+
+Die Engine soll möglichst modellunabhängig sein.
+
+Unterstütze eine beliebige Anzahl registrierter
+Modelladapter und kompatibler Methoden.
+
+Die Implementierung darf nicht intern auf exakt
+zwei Modelle und zwei Methoden beschränkt sein.
+
+Die zwei Modelle und zwei Methoden stellen den
+Referenzumfang dar, nicht die maximale Kapazität
+des Frameworks.
+
+Trenne zwischen:
+
+- Benchmark-Konfiguration
+- Ausführung
+- Evaluation
+- Speicherung
+- Visualisierung
+
+Die HTML-Berichterzeugung soll nicht die gesamte
+Benchmark-Logik enthalten.
+
+Ergebnisse sollen gespeichert werden können, ohne
+unmittelbar einen HTML-Bericht zu erzeugen.
+
+Ein HTML-Bericht soll nach Möglichkeit aus bereits
+gespeicherten Benchmark-Ergebnissen erzeugt werden
+können.
+
+---
+
+# 19. Konfigurationssystem
+
+Entwickle ein einfaches, nachvollziehbares
+Konfigurationssystem.
+
+Bevorzuge eine Integration, die zur vorhandenen
+Repository-Architektur passt.
+
+Möglich wären:
+
+- YAML
+- TOML
+- JSON
+- Typisierte Python-Konfiguration
+
+Beispiel einer konzeptionellen Konfiguration:
+
+```yaml
+benchmark:
+  name: panoptic_uncertainty_cityscapes
+  seed: 42
+  device: auto
+  output_dir: results/cityscapes
+
+dataset:
+  name: cityscapes
+  root: /path/to/cityscapes
+  calibration_split: calibration
+  evaluation_split: evaluation
+  max_images: null
+
+models:
+  - name: mask2former
+    checkpoint: facebook/mask2former-swin-small-cityscapes-panoptic
+
+  - name: oneformer
+    checkpoint: shi-labs/oneformer_cityscapes_swin_large
+
+methods:
+  - name: native
+
+  - name: mc_dropout
+    num_samples: 20
+
+  - name: selected_second_method
+
+evaluation:
+  segmentation:
+    - pq
+    - sq
+    - rq
+    - precision
+    - recall
+
+  uncertainty:
+    - brier_score
+    - error_detection_auroc
+    - error_detection_auprc
+    - selective_prediction
+
+  runtime:
+    enabled: true
+    warmup_runs: 3
+
+report:
+  html: true
+  json: true
+  csv: true
+```
+
+Dieses Beispiel ist keine fest vorgeschriebene
+Implementierung.
+
+Passe die Konfigurationsstruktur an die tatsächlichen
+Methoden und vorhandenen APIs an.
+
+Validiere die Konfiguration vor dem Start.
+
+Erkenne:
+
+- Nicht unterstützte Modelle
+- Nicht unterstützte Methoden
+- Fehlende Datensätze
+- Fehlende Checkpoints
+- Ungültige Parameter
+- Ungültige Datenpfade
+- Inkompatible Modell-Methoden-Kombinationen
+- Fehlende Voraussetzungen für bestimmte Metriken
+
+Gib verständliche Fehlermeldungen aus.
+
+Ein Nutzer soll nicht erst nach langer Inferenz
+feststellen, dass eine wesentliche Konfiguration
+ungültig war.
+
+Erstelle eine kleine Demo-Konfiguration, mit der
+der komplette Ablauf schnell getestet werden kann.
+
+---
+
+# 20. Benutzer-API und Kommandozeile
+
+Das Projekt soll über eine einfache öffentliche
+Python-API verwendbar sein.
+
+Ein Nutzer soll nicht den gesamten internen Aufbau
+kennen müssen.
+
+Konzeptionelles Beispiel:
+
+```python
+from segmentation_benchmark import Benchmark
+
+benchmark = Benchmark.from_config("config.yaml")
+
+result = benchmark.run()
+
+result.save("results/")
+
+result.to_html("results/report.html")
+```
+
+Diese Importpfade sind Entwurfsvorschläge.
+
+Wähle die tatsächlichen Namen entsprechend der
+Repository-Struktur.
+
+Entwickle außerdem nach Möglichkeit eine
+Command Line Interface (CLI).
+
+Beispielsweise:
+
+```bash
+python -m segmentation_benchmark run --config config.yaml
+```
+
+Sinnvolle optionale Unterbefehle:
+
+```bash
+list-models
+list-methods
+check-compatibility
+validate-config
+run
+generate-report
+```
+
+Vermeide unnötig viele CLI-Optionen.
+
+Priorisiere eine kleine, konsistente und gut
+dokumentierte Bedienung.
+
+Ermögliche eine Ausführung mit wenigen
+Testbildern, beispielsweise über:
+
+- max_images
+- subset
+- smoke-test configuration
+
+Die Demo soll keine vollständige Ausführung auf
+mehreren Tausend Bildern erfordern.
+
+---
+
+# 21. Ergebnisse und Speicherung
+
+Entwickle ein maschinenlesbares Ergebnisformat.
+
+Unterstütze nach Möglichkeit:
+
+- JSON
+- CSV
+- Optional weitere Formate, falls sinnvoll
+
+Speichere mindestens:
+
+- Benchmark-Konfiguration
+- Modellname
+- Checkpoint
+- Checkpoint-Revision, sofern bestimmbar
+- Unsicherheitsmethode
+- Methodenparameter
+- Datensatz
+- Sample-IDs
+- Datensatzsplit
+- Softwareversionen
+- Hardwareinformationen
+- Seed
+- Relevante Segmentierungsmetriken
+- Relevante Unsicherheitsmetriken
+- Laufzeitmetriken
+- Anzahl der evaluierten Bilder
+- Anzahl der bewertbaren Segmente
+- Warnungen
+- Nicht unterstützte Metriken
+
+Unterscheide:
+
+- Bildweise Ergebnisse
+- Klassenweise Ergebnisse
+- Aggregierte Gesamtergebnisse
+- Optionale szenariobezogene Ergebnisse
+
+Verhindere unbeabsichtigtes Überschreiben bereits
+vorhandener Benchmark-Ergebnisse.
+
+Dokumentiere die Ergebnisstruktur.
+
+Wenn aus Performancegründen Modelloutputs
+zwischengespeichert werden, stelle die Gültigkeit
+des Caches sicher.
+
+Berücksichtige beispielsweise:
+
+- Modellrevision
+- Vorverarbeitung
+- Nachverarbeitungsparameter
+- Datensatzversion
+- Methodenparameter
+- Zufallsseed
+- Anzahl stochastischer Durchläufe
+
+Verwende keine veralteten Vorhersagen für veränderte
+Benchmark-Konfigurationen.
+
+---
+
+# 22. HTML-Bericht
+
+Entwickle einen automatisch generierten,
+übersichtlichen HTML-Bericht.
+
+Dies ist ein zentraler Bestandteil des angestrebten
+Endprodukts.
+
+Der Bericht soll nach Möglichkeit lokal im Browser
+geöffnet werden können, ohne dass ein eigener Server
+benötigt wird.
+
+Verwende möglichst einfache, robuste Technologien.
+
+Bevorzuge:
+
+- HTML
+- CSS
+- Gegebenenfalls Jinja2
+- Gegebenenfalls Matplotlib, Plotly oder vorhandene
+  Visualisierungsfunktionen aus Probly
+
+Vermeide für das Grundprodukt ein unnötig komplexes
+Webfrontend.
+
+Der HTML-Bericht soll folgende Bereiche enthalten:
+
+## 22.1 Benchmark Overview
+
+- Benchmark-Name
+- Datum des Benchmark-Laufs
+- Datensatz
+- Bildanzahl
+- Modellanzahl
+- Methodenanzahl
+- Ausgeführte Kombinationen
+- Hardware
+- Benchmark-Konfiguration
+- Warnungen und Einschränkungen
+
+## 22.2 Gesamtvergleich
+
+Erzeuge eine Vergleichstabelle.
+
+Beispielstruktur:
+
+| Model | Method | PQ | Error AUROC | AURC | Latency |
+|-------|--------|----|-------------|------|---------|
+
+Trage ausschließlich die tatsächlichen
+Benchmark-Ergebnisse ein.
+
+Nicht ausgeführte oder nicht unterstützte
+Kombinationen müssen als solche gekennzeichnet sein.
+
+## 22.3 Baseline vs. Probly
+
+Zeige für jedes Modell:
+
+- Native Baseline
+- Probly Methode 1
+- Probly Methode 2
+
+Zeige jeweils:
+
+- Absolute Metrikwerte
+- Absolute Abweichung von der nativen Baseline
+- Gegebenenfalls relative Veränderung
+- Richtung der Veränderung
+
+Beachte, welche Metriken maximiert und welche
+minimiert werden sollen.
+
+Verwende keine automatische Bewertung als "besser",
+wenn Werte methodisch nicht direkt vergleichbar sind.
+
+## 22.4 Segmentierungsvisualisierung
+
+Zeige für ausgewählte Bilder:
+
+- Originalbild
+- Ground-Truth-Maske
+- Native Segmentierung
+- Segmentierung der jeweiligen Probly-Variante
+- Gegebenenfalls verfügbare Unsicherheitsvisualisierung
+
+Verwende möglichst einheitliche Klassenfarben.
+
+Einzelne Objektinstanzen sollen visuell
+unterscheidbar sein.
+
+Kennzeichne:
+
+- Richtige Segmente
+- Falsche Segmente
+- Übersehene Objekte, sofern darstellbar
+- Hohe Unsicherheit
+
+Verwende keine pixelweise Heatmap, wenn keine
+pixelweisen Unsicherheitsinformationen vorliegen.
+
+Falls ein segmentbasierter Unsicherheitsscore über
+eine Maske visualisiert wird, kennzeichne ihn
+eindeutig als segmentbasierte Unsicherheit.
+
+## 22.5 Segmentierungsmetriken
+
+- PQ gesamt
+- PQ Things
+- PQ Stuff
+- SQ
+- RQ
+- Klassenweiser Vergleich
+- Precision
+- Recall
+- Übersehene Objekte
+- Fehlalarme
+
+## 22.6 Kalibrierungsqualität
+
+- Brier Score
+- Reliability Diagram
+- Gegebenenfalls ECE
+- Anzahl der Vorhersagen je Konfidenzintervall
+
+## 22.7 Error Detection
+
+- ROC Curve
+- AUROC
+- Precision-Recall Curve
+- AUPRC beziehungsweise Average Precision
+- Anzahl richtiger und falscher Segmente
+
+## 22.8 Selective Prediction
+
+- Risk-Coverage-Kurven
+- AURC
+- Vergleich aller Modell-Methoden-Kombinationen
+- Gegebenenfalls Random-Rejection-Referenz
+
+## 22.9 Robustheit und OOD
+
+Nur wenn entsprechende Testdaten und Definitionen
+verfügbar sind:
+
+- Vergleich unterschiedlicher Umgebungsbedingungen
+- ID-/OOD-Vergleich
+- Szenariobezogene Ergebnisse
+
+## 22.10 Laufzeit
+
+- Absolute Laufzeit
+- Zusätzlicher Rechenaufwand
+- Verhältnis zur Baseline
+- Anzahl stochastischer Durchläufe
+- Hardwareinformationen
+
+## 22.11 Wissenschaftliche Einschränkungen
+
+Der Bericht soll automatisch oder anhand
+konfigurierbarer Metadaten auf relevante
+Einschränkungen hinweisen.
+
+Beispiele:
+
+- Unterschiede der Trainingsdatensätze
+- Unterschiede der Modellgrößen
+- Nicht unterstützte Methoden
+- Nicht ausgeführte Methoden
+- Kleine Stichproben
+- Fehlende OOD-Daten
+- Nicht vorhandene Unsicherheitskomponenten
+- Segmentbasierte Evaluation vollständig
+  übersehener Objekte nicht möglich
+
+---
+
+# 23. Empfohlene Repository-Struktur
+
+Untersuche zunächst die bestehende Projektstruktur.
+
+Die folgende Struktur ist ein Vorschlag und darf
+an bestehende Probly-Konventionen angepasst werden.
+
+```text
+segmentation_benchmark/
+│
+├── __init__.py
+├── benchmark.py
+├── config.py
+├── cli.py
+├── registry.py
+│
+├── core/
+│   ├── types.py
+│   ├── dataset_interface.py
+│   ├── model_interface.py
+│   ├── method_interface.py
+│   ├── capabilities.py
+│   └── results.py
+│
+├── datasets/
+│   ├── cityscapes.py
+│   └── synthetic.py
+│
+├── models/
+│   ├── base.py
+│   ├── mask2former.py
+│   ├── oneformer.py
+│   └── dummy.py
+│
+├── methods/
+│   ├── native.py
+│   ├── mc_dropout.py
+│   └── second_method.py
+│
+├── evaluation/
+│   ├── panoptic.py
+│   ├── matching.py
+│   ├── calibration.py
+│   ├── error_detection.py
+│   ├── selective_prediction.py
+│   ├── ood.py
+│   └── runtime.py
+│
+├── reporting/
+│   ├── html_report.py
+│   ├── plots.py
+│   └── templates/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── fixtures/
+│   └── smoke/
+│
+├── examples/
+│   ├── minimal_benchmark.py
+│   ├── custom_adapter.py
+│   └── cityscapes_benchmark.py
+│
+├── configs/
+│   ├── demo.yaml
+│   └── cityscapes.yaml
+│
+└── docs/
+    ├── installation.md
+    ├── architecture.md
+    ├── benchmark_usage.md
+    ├── custom_models.md
+    ├── custom_datasets.md
+    ├── uncertainty_methods.md
+    ├── metrics.md
+    └── limitations.md
+```
+
+Verwende nicht zwangsläufig jede vorgeschlagene Datei.
+
+Vermeide leere Platzhalterdateien, die eine nicht
+vorhandene Funktionalität vortäuschen.
+
+Die tatsächliche Struktur soll klar,
+übersichtlich und dem Projektumfang angemessen sein.
+
+---
+
+# 24. Softwaretesting
+
+Softwaretests sind ein verpflichtender Bestandteil
+des Grundprodukts.
+
+Verwende die Test-Infrastruktur des vorhandenen
+Repositorys, vorzugsweise pytest, sofern dort üblich.
+
+Tests sollen grundsätzlich ohne vollständiges Training
+großer Modelle und ohne Zugriff auf eingeschränkte
+externe Datensätze möglich sein.
+
+Unterscheide:
+
+- Unit Tests
+- Integration Tests
+- Model Smoke Tests
+- Optional umfangreichere Referenzbenchmark-Tests
+
+## 24.1 Dataset Tests
+
+Teste:
+
+- Laden kleiner Testbilder
+- Gültige Sample-IDs
+- Fehlende Annotationen
+- Inkonsistente Dateiformate
+- Klassen-Mapping
+- Unterschiedliche Bilddimensionen
+- Ignore-Segmente
+- Crowd-Segmente
+- Split-Überschneidungen
+- Doppelte Sample-IDs
+
+## 24.2 Modelladapter-Tests
+
+Teste:
+
+- Einhaltung der Modelladapterschnittstelle
+- Output-Dimensionen
+- Gültige Segment-IDs
+- Zuordnung von Segment-ID und Klassen-ID
+- Fehlende Konfidenzen
+- Wertebereiche der Scores
+- Leere Vorhersagen
+- Unterschiedliche Auflösungen
+- Fehlerbehandlung
+
+## 24.3 Panoptische Evaluations-Tests
+
+Verwende kleine künstliche Segmentierungskarten mit
+bekannten erwarteten Ergebnissen.
+
+Teste:
+
+1. Perfekte Vorhersage:
+   PQ = 100 % für bewertbare Klassen.
+
+2. Fehlendes Objekt:
+   Erwarteter False Negative.
+
+3. Zusätzlich vorhergesagtes falsches Objekt:
+   Erwarteter False Positive.
+
+4. Falsche Klasse:
+   Erwartete Fehlzuordnung.
+
+5. Falsche Maskengrenze:
+   Erwartete Änderung der IoU beziehungsweise SQ.
+
+6. Zusammengeführte Objekte.
+
+7. Aufgeteilte Objekte.
+
+8. Crowd- und Ignore-Bereiche.
+
+9. Keine Vorhersagen.
+
+10. Keine bewertbaren Instanzen einer Klasse.
+
+11. Fehlerhafte Dimensionen.
+
+Prüfe eigene Implementierungen gegen eine geeignete
+offizielle Referenzimplementierung.
+
+## 24.4 Unsicherheitstests
+
+Verwende kleine Datensätze mit bekannten erwarteten
+Eigenschaften.
+
+Beispiele:
+
+- Korrekte Vorhersagen besitzen geringe Unsicherheit.
+- Falsche Vorhersagen besitzen hohe Unsicherheit.
+- Zufällige Unsicherheitswerte.
+- Umgekehrte Unsicherheitsrangfolge.
+- Perfekte Kalibrierung.
+- Fehlerhafte Kalibrierung.
+- Gleiche native Konfidenzen für alle Segmente.
+- Fehlende positive beziehungsweise negative Beispiele.
+- NaN- oder unendliche Werte.
+
+Prüfe die Score-Richtung bei AUROC und
+Selective Prediction.
+
+Prüfe, dass ein nicht definierbarer Fall nicht als
+perfektes Ergebnis interpretiert wird.
+
+## 24.5 Probly-Methoden-Tests
+
+Teste:
+
+- Initialisierung
+- Tatsächliche Nutzung der vorgesehenen Probly-Methode
+- Kompatibilitätsprüfung
+- Veränderung des Modelldurchlaufs entsprechend der
+  Methode
+- Korrekte Behandlung mehrerer stochastischer Durchläufe
+- Stabilität der Baseline
+- Reproduzierbarkeit bei entsprechendem Seed
+- Behandlung inkompatibler Modelle
+- Ressourcenfreigabe nach Modellläufen
+
+Für MC Dropout:
+
+- Stochastische Variation bei geeigneter Aktivierung.
+- Keine unbeabsichtigte Veränderung der Baseline.
+- Keine Direktmittelung von Segment-IDs.
+- Gültige Aggregation mehrerer Vorhersagen.
+- Behandlung nicht zuordenbarer Segmente.
+
+## 24.6 End-to-End-Tests
+
+Erstelle einen kleinen vollständigen Benchmark-Test.
+
+Dieser soll:
+
+1. Einen kleinen künstlichen Datensatz laden.
+2. Einen einfachen Testadapter initialisieren.
+3. Eine native Baseline ausführen.
+4. Eine Testvariante ausführen.
+5. Panoptische Metriken bestimmen.
+6. Unsicherheitsmetriken bestimmen.
+7. Ergebnisse speichern.
+8. Einen HTML-Bericht erzeugen.
+9. Ergebnisstruktur und Bericht prüfen.
+
+Dieser Test soll die Architektur unabhängig von
+großen Modellgewichten validieren.
+
+Erstelle anschließend reale Model Smoke Tests für
+Mask2Former und das zweite Referenzmodell.
+
+Model Smoke Tests dürfen von optional verfügbaren
+Checkpoints abhängig sein.
+
+Wenn die Checkpoints nicht vorhanden sind, müssen
+ausgelassene Tests transparent als skipped oder
+nicht ausführbar gekennzeichnet werden.
+
+Behaupte nicht, dass reale Modelltests bestanden
+wurden, wenn diese lediglich durch Testdoubles
+ersetzt wurden.
+
+---
+
+# 25. Dokumentation
+
+Die Dokumentation muss Teil des Endprodukts sein.
+
+Erstelle beziehungsweise ergänze eine README.
+
+Sie soll erklären:
+
+- Projektziel
+- Anwendungsbereich
+- Installation
+- Voraussetzungen
+- Unterstützte Modelle
+- Unterstützte Methoden
+- Unterstützte Datensätze
+- Schnellstart
+- Vollständiges Anwendungsbeispiel
+- Benchmark-Konfiguration
+- Ergebnisinterpretation
+- Erweiterungsmöglichkeiten
+- Bekannte Einschränkungen
+
+Erstelle zusätzlich eine Architekturdokumentation.
+
+Diese soll enthalten:
+
+- Übersicht der Softwarekomponenten
+- Abhängigkeiten zwischen Komponenten
+- Datenfluss
+- Verantwortlichkeiten
+- Klassendiagramm oder Komponentendiagramm
+- Wesentliche Designentscheidungen
+
+Dokumentiere vor allem die Schnittstellen ausführlich.
+
+Für jede wichtige Komponente sollen nachvollziehbar sein:
+
+- Welche Daten sie erhält.
+- Was sie mit diesen Daten macht.
+- Welche Daten sie zurückgibt.
+- Welche Datentypen verwendet werden.
+- Welche Dimensionen erwartet werden.
+- Welche Fehlerfälle existieren.
+- Welche Annahmen getroffen werden.
+
+Erstelle möglichst kleine Beispiele für:
+
+- Eigenen Modelladapter integrieren
+- Eigenen Datensatzadapter integrieren
+- Eigene kompatible Unsicherheitsmethode integrieren
+- Benchmark-Konfiguration erstellen
+- Benchmark ausführen
+- Benchmark-Ergebnisse interpretieren
+
+Verwende englische Bezeichner, API-Namen, Docstrings
+und vorzugsweise englische Projektdokumentation.
+
+Erklärungen an mich während der Entwicklung sollen
+auf Deutsch erfolgen.
+
+---
+
+# 26. Erweiterung: CARLA
+
+Beginne mit CARLA nach erfolgreicher Umsetzung und
+Validierung des Grundprodukts.
+
+Ziel ist die Unterstützung reproduzierbarer,
+industriell orientierter Verkehrsszenarien.
+
+Offizielle CARLA-Dokumentation:
+
+https://carla.readthedocs.io/
+
+CARLA ScenarioRunner:
+
+https://scenario-runner.readthedocs.io/
+
+Untersuche insbesondere:
+
+- Synchronisierte RGB-Kameras
+- Semantische Segmentierung
+- Instanzsegmentierung
+- Szenariometadaten
+- Reproduzierbarkeit
+- Szenario-IDs
+- Seeding
+- Wetterbedingungen
+- Lichtbedingungen
+
+Priorisiere zunächst einen Adapter für zuvor
+aufgezeichnete CARLA-Daten.
+
+Dadurch soll der Benchmark unabhängig davon
+ausführbar sein, ob CARLA während der Evaluation
+läuft.
+
+Entwickle bei Bedarf ein separates Aufnahme- oder
+Konvertierungsskript.
+
+Dieses Skript soll:
+
+- Synchronisierte RGB-Bilder und Segmentierungsdaten
+  speichern.
+- Frame-IDs und Szenarioinformationen erhalten.
+- Semantische Klassen und Instanzen korrekt kodieren.
+- Die Daten in ein kompatibles Benchmark-Format
+  überführen.
+
+Prüfe die tatsächliche Kodierung der Sensoroutputs in
+der verwendeten CARLA-Version.
+
+Interpretiere RGB-Kanäle der Instanzkamera nicht
+ungeprüft als Klassen- beziehungsweise Instanz-IDs.
+
+Entwickle ein dokumentiertes Klassen-Mapping zwischen:
+
+- CARLA-Klassen
+- Cityscapes-Klassen
+- Modellklassen
+- Benchmarkklassen
+
+Nicht alle Klassen werden zwischen den Datensätzen
+eindeutig abbildbar sein.
+
+Dokumentiere nicht vergleichbare Klassen.
+
+Evaluiere reale und simulierte Daten zunächst getrennt.
+
+## 26.1 Industriell orientierte Testszenarien
+
+Untersuche geeignete, dokumentierte automobile
+Testszenarien, beispielsweise aus:
+
+- Euro NCAP
+- ISO-Szenarienrahmen
+- ASAM OpenSCENARIO
+- CARLA ScenarioRunner
+
+Mögliche Anwendungsfälle:
+
+- Fußgänger überquert die Fahrbahn.
+- Teilweise verdeckter Fußgänger.
+- Radfahrer im Straßenverkehr.
+- Vorausfahrendes Fahrzeug.
+- Hindernis auf der Fahrbahn.
+- Eingeschränkte Sicht durch Nebel.
+- Schlechte Lichtbedingungen.
+
+Verwende nach Möglichkeit vorhandene
+Szenariobeschreibungen und reproduzierbare
+Ausgangsbedingungen.
+
+Dokumentiere:
+
+- Quelle
+- Protokollversion, sofern vorhanden
+- Szenarioparameter
+- Verwendete und abweichende Aspekte
+- Simulationsbedingungen
+- Seed
+
+Bezeichne die Tests als industriell orientiert oder
+an dokumentierten Szenarien angelehnt, sofern keine
+vollständige Übereinstimmung mit einem konkreten
+Prüfprotokoll nachgewiesen wurde.
+
+Der Benchmark soll primär die
+Wahrnehmungskomponente überprüfen.
+
+Er soll nicht fälschlicherweise als vollständige,
+normkonforme Fahrzeug- oder Sicherheitsprüfung
+beworben werden.
+
+Eine vollständige autonome Fahrzeugsteuerung ist
+nicht Bestandteil des Projekts.
+
+---
+
+# 27. Erweiterung: Weitere Segmentierungsarten
+
+Wenn das panoptische Grundprodukt stabil funktioniert,
+untersuche die Erweiterung auf:
+
+- Semantic Segmentation
+- Instance Segmentation
+
+Entwickle hierfür gegebenenfalls separate
+aufgabenspezifische Evaluatoren.
+
+Konzeptionelle Architektur:
+
+```mermaid
+flowchart TD
+
+    A[Benchmark Engine]
+
+    A --> B[Panoptic Evaluator]
+    A --> C[Semantic Evaluator]
+    A --> D[Instance Evaluator]
+```
+
+Die unterschiedlichen Segmentierungsarten besitzen
+unterschiedliche Anforderungen.
+
+Beispielsweise:
+
+Semantic Segmentation:
+
+- Klassen pro Pixel
+- Keine notwendigen Instanz-IDs
+- Pixel Accuracy
+- Mean IoU
+- Pixelweise Kalibrierung
+
+Instance Segmentation:
+
+- Objektinstanzen
+- Masken
+- Klassen
+- Konfidenzwerte
+- Möglicherweise überlappende Instanzmasken
+- Average Precision oder andere geeignete Metriken
+
+Panoptic Segmentation:
+
+- Pixelweise Klassen- und Segmentzuordnung
+- Things und Stuff
+- Panoptic Quality
+- Instanzbezogene Bewertung
+
+Erzwinge nicht für jede Segmentierungsart ein
+ungeeignetes panoptisches Datenformat.
+
+Verwende gemeinsame Basisschnittstellen und
+aufgabenspezifische Datenstrukturen, wenn dies
+technisch sinnvoller ist.
+
+Keine vollständige Unterstützung aller drei
+Segmentierungsarten versprechen, solange sie nicht
+implementiert und getestet wurde.
+
+---
+
+# 28. Erweiterung: Segmentierungsbasierter Roboterarm
+
+Als weiteres robotisches Anwendungsgebiet soll
+perspektivisch ein Roboterarm mit kamerabasierter
+Umgebungswahrnehmung untersucht werden.
+
+Das Framework soll hierfür grundsätzlich erweiterbar sein.
+
+Anwendungsbeispiel:
+
+Ein Roboterarm verwendet eine Kamera, um Werkstücke,
+Objekte und Hindernisse in seinem Arbeitsbereich zu
+erkennen.
+
+Ein Segmentierungsmodell liefert:
+
+- Objektklassen
+- Objektinstanzen
+- Objektmasken
+- Umgebungssegmentierung
+- Gegebenenfalls Konfidenzwerte
+- Gegebenenfalls Unsicherheitsinformationen
+
+Der Benchmark soll später evaluieren können,
+wie zuverlässig solche Modelloutputs unter verschiedenen
+Arbeitsbedingungen sind.
+
+Mögliche Testszenarien:
+
+- Bekannte Werkstücke
+- Unbekannte Werkstücke
+- Teilweise verdeckte Objekte
+- Überlappende Werkstücke
+- Unbekannte Hindernisse
+- Reflexionen
+- Schlechte Beleuchtung
+- Schatten
+- Ungewöhnliche Objektpositionen
+- Veränderungen des Hintergrunds
+
+Mögliche wissenschaftliche Fragestellungen:
+
+- Wie gut erkennt das Modell unterschiedliche
+  Werkstücke?
+- Erkennt es fehlerhafte Segmentierungen?
+- Signalisiert es bei unbekannten Objekten höhere
+  Unsicherheit?
+- Wie verändern Probly-Methoden die Qualität dieser
+  Unsicherheitsinformation?
+- Welche Kombination eignet sich für die
+  Wahrnehmung eines Manipulationsroboters?
+
+Ein entsprechender zusätzlicher Dataset-Adapter
+soll später integrierbar sein.
+
+Ein neues, für diesen Anwendungsbereich geeignetes
+Segmentierungsmodell soll über die standardisierte
+Modelladapterschnittstelle integrierbar sein.
+
+Die allgemeine Benchmark Engine soll weiterhin
+verwendet werden können.
+
+Optional kann eine Simulation oder ein bestehender
+annotierter Robotikdatensatz als Datenquelle dienen.
+
+Recherchiere geeignete Datensätze erst, wenn diese
+Erweiterungsstufe erreicht wird.
+
+Eine vollständige Roboterarmsteuerung ist ausdrücklich
+nicht Bestandteil des Grundprodukts.
+
+Ebenfalls nicht Bestandteil des Grundprodukts:
+
+- Bewegungsplanung
+- Greifplanung
+- Kollisionsvermeidung
+- Roboterkinematik
+- Echtzeit-Robotersteuerung
+- Hardwareintegration
+- Robotersicherheitszertifizierung
+
+Der Benchmark untersucht die Qualität der
+Wahrnehmung und der Unsicherheitsbestimmung.
+
+Er ist keine Sicherheitsfunktion des Roboters.
+
+Eine niedrige modellseitige Unsicherheit darf nicht
+als Nachweis gefahrloser Roboterbewegung interpretiert
+werden.
+
+---
+
+# 29. Nichtfunktionale Anforderungen
+
+Achte besonders auf:
+
+## Wartbarkeit
+
+- Klare Verantwortlichkeiten
+- Kleine verständliche Module
+- Sinnvolle Abstraktionen
+- Möglichst wenig duplizierter Code
+- Dokumentierte Schnittstellen
+- Übersichtliche Konfiguration
+
+## Erweiterbarkeit
+
+- Neue Modelle integrierbar
+- Neue Datensätze integrierbar
+- Neue Unsicherheitsmethoden integrierbar
+- Zusätzliche Evaluatoren integrierbar
+- Neue Reports erstellbar
+
+## Reproduzierbarkeit
+
+- Konfigurationsdateien
+- Zufallsseeds
+- Versionsinformationen
+- Modellrevisionen
+- Datensatzsplits
+- Dokumentierte Parameter
+- Gespeicherte Resultate
+
+## Wissenschaftliche Korrektheit
+
+- Präzise Definition der Metriken
+- Keine unbegründeten Unsicherheitsinterpretationen
+- Keine Data Leakage
+- Keine unfaire Modellbewertung
+- Keine Vermischung unterschiedlicher
+  Evaluationsebenen
+- Keine erfundenen Benchmark-Ergebnisse
+- Transparente Behandlung fehlender Daten
+
+## Verständlichkeit
+
+- Typannotationen
+- Aussagekräftige Funktionsnamen
+- Docstrings
+- Sinnvolle Kommentare
+- Beispiele
+- Verständliche Fehlermeldungen
+
+## Effizienz
+
+- Kleine Testläufe ermöglichen
+- Geeignete Hardwareauswahl
+- Speicherverbrauch berücksichtigen
+- Keine unnötigen mehrfachen Modellladevorgänge
+- Keine unnötige Speicherung aller Raw Outputs
+- Geeignete schrittweise Aggregation
+- Umfangreiche Modelle bei Bedarf nacheinander
+  statt gleichzeitig laden
+
+Nutze Batchevaluation, Zwischenspeicherung und weitere
+Optimierungen nur, wenn sie mit dem jeweiligen
+wissenschaftlichen Versuchsaufbau kompatibel sind.
+
+---
+
+# 30. Implementierungsreihenfolge
+
+Arbeite in aufeinander aufbauenden Phasen.
+
+## Phase 0: Repository- und Machbarkeitsanalyse
+
+- Vorhandenes Repository untersuchen.
+- Existierende Probly-Schnittstellen analysieren.
+- Bestehende Benchmark-Funktionalitäten identifizieren.
+- Technische Architektur festlegen.
+- Abhängigkeiten und Hardware prüfen.
+- Datenzugang prüfen.
+- Modellkandidaten analysieren.
+- MC-Dropout-Kompatibilität untersuchen.
+- Kandidaten für Methode 2 untersuchen.
+- Risiken und Alternativen dokumentieren.
+
+Erstelle eine kurze Bestandsaufnahme und einen
+konkreten Entwicklungsplan.
+
+Dieser Plan darf die weitere Implementierung nicht
+ersetzen.
+
+## Phase 1: Funktionierende Kernarchitektur
+
+- Grundlegende Datentypen.
+- Standardisierte Schnittstellen.
+- Künstlicher Testdatensatz.
+- Testmodelladapter.
+- Native Testmethode.
+- Benchmark Runner.
+- Ergebnisstruktur.
+- Erste automatisierte Tests.
+
+Ziel:
+
+Ein technisch funktionierender End-to-End-Benchmark
+mit kleinen künstlichen Testdaten.
+
+## Phase 2: Reale panoptische Segmentierung
+
+- Cityscapes-Datensatzadapter.
+- Mask2FormerAdapter.
+- Native Baseline.
+- Offizielle beziehungsweise kompatible Panoptic
+  Evaluation.
+- Ground-Truth-Matching.
+- Segmentkonfidenzen.
+- Erste echte Segmentierungsergebnisse.
+
+Ziel:
+
+Ein realer Benchmark für Mask2Former auf einem kleinen
+verfügbaren Cityscapes-Datensatz.
+
+## Phase 3: Native Unsicherheitsevaluation
+
+- Segmentbasierte Fehlerlabels.
+- Kalibrierungsmetriken.
+- Error Detection.
+- Selective Prediction.
+- Laufzeitmessungen.
+- Erste zusammenhängende Ergebnisdarstellung.
+
+Ziel:
+
+Ein vollständiger Benchmark für die native
+Unsicherheitsbestimmung.
+
+## Phase 4: Zweite Modellarchitektur
+
+- Zweiten Modelladapter integrieren.
+- Vergleichbare Klassen-IDs sicherstellen.
+- Gemeinsame Schnittstelle praktisch validieren.
+- Beide Modelle auf identischen Evaluation Samples
+  vergleichen.
+
+Ziel:
+
+Nachweis der modellunabhängigen Benchmark-Architektur
+anhand zweier realer Modellarchitekturen.
+
+## Phase 5: Probly-Integration
+
+- MC-Dropout-Machbarkeit praktisch testen.
+- Geeignete zweite Methode auswählen.
+- Methodenschnittstelle vervollständigen.
+- Kompatibilitätsprüfung.
+- Probabilistische beziehungsweise stochastische
+  Vorhersagen behandeln.
+- Unsicherheitsquantifizierung integrieren.
+- Modell-Methoden-Kombinationen evaluieren.
+
+Ziel:
+
+Vergleich der nativen Baseline mit den ausgewählten
+Probly-Methoden.
+
+Falls MC Dropout nicht ohne sinnvolle Modellanpassungen
+funktioniert, dokumentiere die Ursache und untersuche
+Alternativen.
+
+Setze die übrige Benchmark-Entwicklung fort, wenn
+einzelne Transformationen noch nicht funktionieren.
+
+## Phase 6: Produktfertigstellung
+
+- Konfigurationssystem vervollständigen.
+- Öffentliche Python-API.
+- CLI.
+- HTML-Bericht.
+- Speicherung der Ergebnisse.
+- Dokumentation.
+- Tests.
+- Erweiterungsbeispiele.
+- Referenzbenchmark ausführen.
+
+Ziel:
+
+Ein installierbares, ausführbares und dokumentiertes
+Grundprodukt.
+
+## Phase 7: Erweiterungen
+
+Erst nach Prüfung des Grundprodukts:
+
+- CARLA
+- Industriell orientierte Testszenarien
+- Pixelweise Evaluation
+- Weitere Methoden
+- Weitere Modelle
+- Weitere Segmentierungsarten
+- Weitere robotische Anwendungsfälle
+- Roboterarm mit segmentierungsbasierter Wahrnehmung
+
+---
+
+# 31. Abnahmekriterien für das Grundprodukt
+
+Das Grundprodukt gilt erst dann als vollständig
+umgesetzt, wenn die folgenden Anforderungen erfüllt
+sind oder verbleibende externe Blocker ausdrücklich
+dokumentiert wurden.
+
+## Softwarearchitektur
+
+- [ ] Modulare Benchmark Engine vorhanden.
+- [ ] Dataset Interface implementiert.
+- [ ] Model Interface implementiert.
+- [ ] Method Interface implementiert.
+- [ ] Standardisiertes Vorhersageformat vorhanden.
+- [ ] Abhängigkeiten klar getrennt.
+- [ ] Neues Modell ohne Änderung der zentralen
+      Benchmark Engine integrierbar, sofern es den
+      dokumentierten Adaptervertrag erfüllt.
+
+## Daten und Modelle
+
+- [ ] Cityscapes-Adapter vorhanden.
+- [ ] Mask2Former oder begründet ausgewähltes
+      gleichwertiges Referenzmodell integriert.
+- [ ] Zweite Modellarchitektur integriert.
+- [ ] Native Baseline für beide Modelle vorhanden.
+- [ ] Klassen-Mapping geprüft.
+- [ ] Ground Truth und Vorhersage korrekt zugeordnet.
+
+## Probly
+
+- [ ] Tatsächliche Probly-Funktionen integriert.
+- [ ] Zwei geeignete Probly-Methoden integriert.
+- [ ] Technische Kompatibilität überprüft.
+- [ ] Stochastische Variation für MC Dropout überprüft,
+      falls diese Methode ausgewählt wurde.
+- [ ] Aggregation nachvollziehbar implementiert.
+- [ ] Nicht unterstützte Kombinationen dokumentiert.
+
+## Evaluation
+
+- [ ] Panoptic Quality.
+- [ ] Segmentation Quality.
+- [ ] Recognition Quality.
+- [ ] Precision und Recall.
+- [ ] Kalibrierungsbewertung.
+- [ ] Error Detection.
+- [ ] Selective Prediction.
+- [ ] Laufzeitmessung.
+- [ ] OOD-Bewertung, sofern geeignete Daten
+      verfügbar sind.
+
+## Benutzerfunktionalität
+
+- [ ] Konfigurierbarer Benchmark.
+- [ ] Einfache Python-API.
+- [ ] Kommandozeilenaufruf.
+- [ ] Automatisierte Ergebnisdateien.
+- [ ] Automatisierter HTML-Bericht.
+- [ ] Verständliche Fehlermeldungen.
+- [ ] Erweiterungsbeispiel für eigene Modelle.
+
+## Qualitätssicherung
+
+- [ ] Unit Tests.
+- [ ] Integration Tests.
+- [ ] End-to-End-Test.
+- [ ] Reale Model Smoke Tests.
+- [ ] Reproduzierbarer Referenzversuch.
+- [ ] Dokumentation.
+- [ ] Bekannte Einschränkungen dokumentiert.
+- [ ] Keine erfundenen Ergebnisse.
+
+Das angestrebte vollständige Grundprodukt demonstriert
+einen Vergleich von zwei Modellen mit jeweils nativer
+Baseline und zwei Probly-Methoden.
+
+Falls beispielsweise der Zugang zu Cityscapes oder
+Modellgewichten fehlt, entwickle und teste alle
+davon unabhängigen Komponenten weiter.
+
+Weise aber deutlich darauf hin, dass ein
+End-to-End-Referenzversuch mit realen Daten in diesem
+Fall noch aussteht.
+
+---
+
+# 32. Anforderungen an deine Arbeitsberichte
+
+Informiere mich während der Entwicklung regelmäßig
+über den aktuellen Stand.
+
+Unterscheide:
+
+- Implementiert
+- Getestet
+- Experimentell geprüft
+- Nicht getestet
+- Teilweise implementiert
+- Blockiert
+- Nicht unterstützt
+
+Erkläre technische Probleme verständlich auf Deutsch.
+
+Zeige bei relevanten neuen Schnittstellen konkret:
+
+1. Input
+2. Output
+3. Datentyp
+4. Datenformat
+5. Dimension
+6. Funktionsaufruf
+7. Zusammenspiel mit den übrigen Komponenten
+
+Dies ist besonders wichtig an folgenden Übergängen:
+
+- Datensatz zu Modell
+- Modell zu Modelladapter
+- Modelladapter zu Probly
+- Probly zu Vorhersageformat
+- Vorhersageformat zu Ground-Truth-Matching
+- Ground-Truth-Matching zu Unsicherheitsevaluation
+- Evaluation zu Ergebnisbericht
+
+Beschreibe bei vorgeschlagenen Terminalbefehlen kurz:
+
+- Was der Befehl bewirkt.
+- Was relevante Optionen bedeuten.
+
+Frage mich bei wesentlichen Entscheidungen, die den
+Projektumfang, größere externe Downloads, teures
+Modelltraining oder die grundlegende Architektur
+betreffen.
+
+Verlange nicht für jede gewöhnliche Implementierungs-
+oder Testentscheidung eine neue Bestätigung.
+
+Arbeite selbstständig an eindeutig definierten Aufgaben.
+
+Falls etwas nicht realisierbar ist:
+
+- Erkläre das konkrete technische Problem.
+- Untersuche die Ursache.
+- Prüfe sinnvolle Alternativen.
+- Dokumentiere die Einschränkung.
+- Setze die unabhängigen Projektteile fort.
+
+Vermeide es, allein aufgrund einer inkompatiblen
+Modell-Methoden-Kombination das gesamte Projekt
+abzubrechen.
+
+---
+
+# 33. Abschließende Anweisung
+
+Beginne jetzt mit der Analyse des tatsächlich vorhandenen
+Probly-Repositorys.
+
+Erstelle als Erstes eine kompakte technische
+Bestandsaufnahme.
+
+Zeige:
+
+1. Welche relevanten Probly-Schnittstellen existieren.
+2. Welche Benchmark-Funktionalitäten bereits vorhanden
+   sind.
+3. Welche neuen Module erforderlich sind.
+4. Welche Modellkandidaten technisch geeignet erscheinen.
+5. Welche Probleme bei MC Dropout zu erwarten sind.
+6. Welche zweite Unsicherheitsmethode du empfiehlst.
+7. Welche Architektur du konkret vorschlägst.
+8. Welche Abhängigkeiten tatsächlich benötigt werden.
+9. Welche technischen Risiken zuerst überprüft werden
+   müssen.
+
+Beginne danach mit der Implementierung des
+funktionsfähigen Grundprodukts.
+
+Arbeite die einzelnen Entwicklungsphasen ab und führe
+die zugehörigen Tests aus.
+
+Verbleibe nicht bei einer theoretischen Beschreibung.
+
+Prüfe kontinuierlich die Realisierbarkeit,
+wissenschaftliche Sinnhaftigkeit und Softwarequalität
+der Implementierung.
+
+Priorisiere ein vollständig funktionierendes,
+erweiterbares und überprüfbares Benchmark-Framework
+gegenüber einer großen Anzahl unvollständiger
+Funktionalitäten.
+
+Das Endziel ist das im Projektpitch definierte
+Softwareprodukt:
+
+Ein modulares Benchmark-Framework für
+unsicherheitsbewusste Segmentierung in der Robotik,
+das verschiedene panoptische Segmentierungsmodelle
+anhand ihrer nativen Unsicherheitsbestimmung sowie
+unterschiedlicher Probly-Methoden standardisiert
+vergleichen kann.
+
+Implementiere zunächst dieses Grundprodukt und
+erweitere es anschließend, soweit sinnvoll und technisch
+realisierbar.

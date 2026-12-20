@@ -10,6 +10,8 @@ benchmark). The repository-wide rules in the root `AGENTS.md` apply as well.
 3. `docs/segbench/extending.md`: how to add a dataset, model adapter, or method.
 4. `docs/segbench/limitations.md`: what is verified and what is not, and the compatibility matrix.
 5. `docs/segbench/ENTWICKLUNGSPROZESS.md` (German): design decisions and their reasons.
+6. `Claude Code SEP.txt` in the repository root (German): the original project specification with the full
+   requirements. Consult it when a work package needs details the roadmap does not give.
 
 Before starting a work package, check its status and owner in the roadmap. When you start one, enter the owner there.
 When you finish one, update the status table and the package's status.
